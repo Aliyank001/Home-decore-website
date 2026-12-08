@@ -1,479 +1,172 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en-US">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Transform your space with timeless home décor. Premium furniture, wall art, lighting, and custom interior design services.">
-    <meta name="keywords" content="home decor, interior design, furniture, wall art, lighting, luxury home">
-    <title>Luxe Home Décor - Transform Your Space with Timeless Elegance</title>
-
-    <!-- Preload Critical CSS -->
-    <link rel="preload" href="css/style.css" as="style">
-    
-    <!-- Fonts with display swap for faster rendering -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"></noscript>
-
-    <!-- Font Awesome - Defer Loading -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-
-    <!-- CSS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore curated furniture, lighting, home décor, and interior design services from Luxe Home Décor.">
+    <meta name="theme-color" content="#525640">
+    <title>Furniture, Décor & Interior Design | Luxe Home Décor</title>
+    <link rel="icon" href="assets/luxe.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-content">
-                <!-- Logo -->
-                <a href="index.html" class="logo">
-                    <i class="fas fa-home"></i>
-                    <span>Luxe Home</span>
-                </a>
-
-                <!-- Desktop Menu -->
-                <ul class="nav-links">
-                    <li><a href="index.html" class="active">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="products.html">Collections</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-
-                <!-- Right Side -->
-                <div class="nav-right">
-                    <a href="#" class="nav-icon">
-                        <i class="fas fa-search"></i>
-                    </a>
-                    <a href="#" class="nav-icon cart-icon">
-                        <i class="fas fa-shopping-bag"></i>
-                        <span class="cart-badge">0</span>
-                    </a>
-                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-nav" id="mobileNav">
-        <ul class="mobile-nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="products.html">Collections</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </div>
-    <div class="menu-overlay" id="menuOverlay"></div>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-bg">
-            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1920&q=80" alt="Luxury Interior"
-                class="hero-image" loading="eager" fetchpriority="high">
-            <div class="hero-overlay"></div>
-        </div>
-
-        <div class="hero-content">
-            <div class="container">
-                <h1 class="hero-title fade-in">Transform Your Space<br>with Timeless Décor</h1>
-                <p class="hero-subtitle fade-in-delay">Curated collections of premium furniture, art, and accessories
-                    for sophisticated living</p>
-                <div class="hero-buttons fade-in-delay-2">
-                    <a href="products.html" class="btn btn-primary">View Collection</a>
-                    <a href="contact.html#consultation" class="btn btn-secondary">Book Consultation</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
-
-    <!-- Featured Categories -->
-    <section class="categories section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Explore Our</span>
-                <h2 class="section-title">Featured Categories</h2>
-            </div>
-
-            <div class="categories-grid">
-                <div class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="Furniture" loading="lazy">
-                        <div class="category-overlay">
-                            <a href="products.html?category=furniture" class="category-link">
-                                <span>Explore</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="category-info">
-                        <i class="fas fa-couch category-icon"></i>
-                        <h3>Furniture</h3>
-                        <p>Premium sofas, chairs & tables</p>
-                    </div>
-                </div>
-
-                <div class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80"
-                            alt="Wall Art" loading="lazy">
-                        <div class="category-overlay">
-                            <a href="products.html?category=wall-art" class="category-link">
-                                <span>Explore</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="category-info">
-                        <i class="fas fa-palette category-icon"></i>
-                        <h3>Wall Art</h3>
-                        <p>Paintings, prints & sculptures</p>
-                    </div>
-                </div>
-
-                <div class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=800&q=80"
-                            alt="Lighting" loading="lazy">
-                        <div class="category-overlay">
-                            <a href="products.html?category=lighting" class="category-link">
-                                <span>Explore</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="category-info">
-                        <i class="fas fa-lightbulb category-icon"></i>
-                        <h3>Lighting</h3>
-                        <p>Chandeliers, lamps & fixtures</p>
-                    </div>
-                </div>
-
-                <div class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80"
-                            alt="Curtains" loading="lazy">
-                        <div class="category-overlay">
-                            <a href="products.html?category=curtains" class="category-link">
-                                <span>Explore</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="category-info">
-                        <i class="fas fa-border-style category-icon"></i>
-                        <h3>Curtains & Drapes</h3>
-                        <p>Elegant window treatments</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Latest Collections -->
-    <section class="collections section section-alt">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Discover</span>
-                <h2 class="section-title">Latest Collections</h2>
-            </div>
-
-            <div class="collection-grid">
-                <div class="collection-item">
-                    <div class="collection-image">
-                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80"
-                            alt="Modern Minimalist" loading="lazy">
-                    </div>
-                    <div class="collection-content">
-                        <span class="collection-tag">New Arrival</span>
-                        <h3>Modern Minimalist</h3>
-                        <p>Clean lines and neutral tones for contemporary spaces</p>
-                        <a href="products.html" class="link-arrow">View Collection <i
-                                class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <div class="collection-item">
-                    <div class="collection-image">
-                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80"
-                            alt="Classic Elegance" loading="lazy">
-                    </div>
-                    <div class="collection-content">
-                        <span class="collection-tag">Trending</span>
-                        <h3>Classic Elegance</h3>
-                        <p>Timeless pieces inspired by traditional craftsmanship</p>
-                        <a href="products.html" class="link-arrow">View Collection <i
-                                class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-
-                <div class="collection-item">
-                    <div class="collection-image">
-                        <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=800&q=80"
-                            alt="Bohemian Chic" loading="lazy">
-                    </div>
-                    <div class="collection-content">
-                        <span class="collection-tag">Popular</span>
-                        <h3>Bohemian Chic</h3>
-                        <p>Eclectic mix of textures and vibrant patterns</p>
-                        <a href="products.html" class="link-arrow">View Collection <i
-                                class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Us -->
-    <section class="features section">
-        <div class="container">
-            <div class="features-grid">
-                <div class="feature-item">
-                    <div class="feature-icon">
-                        <i class="fas fa-award"></i>
-                    </div>
-                    <h3>Premium Quality</h3>
-                    <p>Carefully curated pieces from renowned designers</p>
-                </div>
-
-                <div class="feature-item">
-                    <div class="feature-icon">
-                        <i class="fas fa-truck"></i>
-                    </div>
-                    <h3>Free Delivery</h3>
-                    <p>Complimentary shipping on all orders over $500</p>
-                </div>
-
-                <div class="feature-item">
-                    <div class="feature-icon">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h3>Expert Support</h3>
-                    <p>Professional guidance from our design team</p>
-                </div>
-
-                <div class="feature-item">
-                    <div class="feature-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3>Secure Shopping</h3>
-                    <p>100% secure payment with buyer protection</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials section section-alt">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Client Stories</span>
-                <h2 class="section-title">What Our Clients Say</h2>
-            </div>
-
-            <div class="testimonials-slider">
-                <div class="testimonials-wrapper" id="testimonials-wrapper">
-                    <div class="testimonial-card">
-                        <div class="testimonial-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <p class="testimonial-text">"Absolutely stunning! The team helped me transform my living room
-                            into a magazine-worthy space. The attention to detail and quality of products exceeded all
-                            expectations."</p>
-                        <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/100?img=1" alt="Sarah Johnson" loading="lazy">
-                            <div>
-                                <h4>Sarah Johnson</h4>
-                                <span>New York, NY</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="testimonial-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <p class="testimonial-text">"Professional service from start to finish. They understood my
-                            vision perfectly and delivered beyond what I imagined. Highly recommend their custom
-                            furniture design service!"</p>
-                        <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/100?img=33" alt="Michael Chen" loading="lazy">
-                            <div>
-                                <h4>Michael Chen</h4>
-                                <span>Los Angeles, CA</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="testimonial-card">
-                        <div class="testimonial-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <p class="testimonial-text">"The quality and craftsmanship are exceptional. Every piece tells a
-                            story. My home has never looked better, and guests always compliment the décor!"</p>
-                        <div class="testimonial-author">
-                            <img src="https://i.pravatar.cc/100?img=5" alt="Emily Rodriguez" loading="lazy">
-                            <div>
-                                <h4>Emily Rodriguez</h4>
-                                <span>Miami, FL</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="slider-controls">
-                    <button type="button" class="slider-btn prev-btn" id="prev-testimonial"
-                        aria-label="Previous testimonial">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <div class="slider-dots" id="testimonial-dots"></div>
-                    <button type="button" class="slider-btn next-btn" id="next-testimonial"
-                        aria-label="Next testimonial">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Newsletter -->
-    <section class="newsletter section">
-        <div class="container">
-            <div class="newsletter-content">
-                <div class="newsletter-text">
-                    <i class="fas fa-envelope-open"></i>
-                    <h2>Join Our Design Community</h2>
-                    <p>Subscribe to get exclusive offers, interior design tips, and early access to new collections</p>
-                </div>
-                <form class="newsletter-form" id="newsletter-form">
-                    <input type="email" placeholder="Enter your email address" required>
-                    <button type="submit" class="btn btn-primary">Subscribe</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="footer-logo">
-                        <i class="fas fa-home"></i>
-                        <span>Luxe Home</span>
-                    </div>
-                    <p>Transform your space with our curated collection of premium home décor and expert interior design
-                        services.</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="products.html">Collections</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Services</h3>
-                    <ul>
-                        <li><a href="services.html#interior-styling">Interior Styling</a></li>
-                        <li><a href="services.html#custom-furniture">Custom Furniture</a></li>
-                        <li><a href="services.html#space-planning">Space Planning</a></li>
-                        <li><a href="services.html#installation">Installation Support</a></li>
-                        <li><a href="contact.html#consultation">Free Consultation</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Contact Info</h3>
-                    <ul class="contact-info">
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>123 Design Street, NY 10001</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone"></i>
-                            <span>+1 (555) 123-4567</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <span>info@luxehome.com</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-clock"></i>
-                            <span>Mon - Sat: 9AM - 6PM</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Luxe Home Décor. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                    <a href="#">Sitemap</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/15551234567" class="whatsapp-float" target="_blank" rel="noopener"
-        aria-label="Chat on WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <!-- Back to Top -->
-    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- JavaScript -->
+    <link rel="stylesheet" href="css/pages.css">
     <script src="js/main.js" defer></script>
-</body>
+</head>
+<body class="page-index">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announcement"><a href="services.html">Make room for better living <span aria-hidden="true">↗</span> Explore design services</a></div>
+<header class="site-header" id="top">
+    <div class="shell header-inner">
+        <a class="logo" href="index.html" aria-label="Luxe Home Décor home">LUXE<span>HOME DÉCOR</span></a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="services.html">Design Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact</a></nav>
+        <div class="header-actions">
+            <a class="icon-button" href="products.html#catalog-search" aria-label="Search the shop"><span class="icon icon-search" aria-hidden="true"></span></a>
+            <a class="icon-button bag-link" href="products.html?view=bag#catalog" aria-label="View shopping bag"><span class="icon icon-bag" aria-hidden="true"></span><span class="bag-count" aria-hidden="true">0</span></a>
+            <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span class="icon icon-menu" aria-hidden="true"></span></button>
+        </div>
+    </div>
+</header>
+<main id="main" tabindex="-1">
 
+<section class="home-hero shell">
+    <div class="home-hero-copy">
+        <p class="eyebrow">Furniture &amp; interior styling</p>
+        <h1>Make yourself<br><em>at home.</em></h1>
+        <p class="lead">Warm textures, timeless furniture, and the little details that make a space yours.</p>
+        <div class="hero-actions"><a class="button " href="products.html">Shop the collection<span aria-hidden="true">↗</span></a><a class="text-link" href="services.html">Work with a designer <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <figure class="home-hero-media media">
+        <img src="assets/photo-1600210492486-724fe5c67fb0.webp" alt="Sunlit living room with natural linens and a warm wood coffee table" fetchpriority="high">
+        <figcaption><a href="#living-room-edit">THE LIVING ROOM EDIT <span aria-hidden="true">↓</span></a></figcaption>
+    </figure>
+</section>
+<nav class="shell home-paths" aria-label="Popular starting points">
+    <div class="home-paths-inner">
+        <a href="products.html?category=furniture#catalog"><span><strong>Shop furniture</strong><small>Seating, tables, and pieces to build around</small></span><span aria-hidden="true">↗</span></a>
+        <a href="gallery.html#rooms"><span><strong>Browse by room</strong><small>Find ideas for the space you’re working on</small></span><span aria-hidden="true">↗</span></a>
+        <a href="contact.html#consultation"><span><strong>Ask a designer</strong><small>Get guidance on layout, materials, and styling</small></span><span aria-hidden="true">↗</span></a>
+    </div>
+</nav>
+<section class="section shell" aria-labelledby="shop-heading">
+    <div class="section-heading"><div><p class="eyebrow">The collection</p><h2 id="shop-heading">Find your favorites.</h2></div><a class="text-link" href="products.html">Shop all pieces <span aria-hidden="true">↗</span></a></div>
+    <div class="cards four-up"><a class="visual-card" href="products.html?category=furniture#catalog">
+    <div class="media"><img src="assets/photo-1555041469-a586c61ea9bc.webp" alt="Olive sofa against a light wall" loading="lazy" decoding="async"></div><div class="card-heading"><h3>Furniture</h3><span aria-hidden="true">↗</span></div>
+</a><a class="visual-card" href="products.html?category=lighting#catalog">
+    <div class="media"><img src="assets/photo-1524484485831-a92ffc0de03f.webp" alt="Pendant lights with a warm glow" loading="lazy" decoding="async"></div><div class="card-heading"><h3>Lighting</h3><span aria-hidden="true">↗</span></div>
+</a><a class="visual-card" href="products.html?category=wall-art#catalog">
+    <div class="media"><img src="assets/photo-1513519245088-0e12902e5a38.webp" alt="Framed art arranged on the wall" loading="lazy" decoding="async"></div><div class="card-heading"><h3>Wall Art</h3><span aria-hidden="true">↗</span></div>
+</a><a class="visual-card" href="products.html?category=accessories#catalog">
+    <div class="media"><img src="assets/photo-1616486338812-3dadae4b4ace.webp" alt="Layered textiles and decorative objects" loading="lazy" decoding="async"></div><div class="card-heading"><h3>Décor & Accessories</h3><span aria-hidden="true">↗</span></div>
+</a></div>
+</section>
+<section class="section studio-band" id="living-room-edit" aria-labelledby="edit-heading">
+    <div class="shell">
+        <div class="section-heading edit-heading">
+            <div>
+                <h2 id="edit-heading">The Living Room Edit</h2>
+                <p>Start with a soft sofa, then add warm light and a ceramic accent.</p>
+            </div>
+            <a class="text-link" href="products.html">Shop the full collection <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="cards three-up edit-grid">
+            <a class="edit-card" href="products.html?piece=luxe-velvet-sofa#luxe-velvet-sofa">
+                <img src="assets/luxe-velvet-sofa.jpg" alt="" width="508" height="508" loading="lazy" decoding="async">
+                <div><h3>Luxe Velvet Sofa</h3><p>$1,299</p></div>
+                <span aria-hidden="true">↗</span>
+            </a>
+            <a class="edit-card" href="products.html?piece=contemporary-table-lamp#contemporary-table-lamp">
+                <img src="assets/contemporary-table-lamp.jpg" alt="" width="508" height="508" loading="lazy" decoding="async">
+                <div><h3>Contemporary Table Lamp</h3><p>$249</p></div>
+                <span aria-hidden="true">↗</span>
+            </a>
+            <a class="edit-card" href="products.html?piece=artisan-ceramic-vase#artisan-ceramic-vase">
+                <img src="assets/artisan-ceramic-vase.jpg" alt="" width="508" height="508" loading="lazy" decoding="async">
+                <div><h3>Artisan Ceramic Vase</h3><p>$129</p></div>
+                <span aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <div class="shell feature">
+        <div class="media"><img src="assets/photo-1618221195710-dd6b41faaea6.webp" alt="Neutral interior layered with wood, upholstery, and soft light" loading="lazy" decoding="async"></div>
+        <div class="feature-copy"><p class="eyebrow">Luxe Design Studio</p><h2>A room that feels like you.</h2><p>Get an expert eye on the big decisions and the finishing touches. We can help with a single room, a tricky layout, or a home you’re building piece by piece.</p><div class="hero-actions"><a class="button" href="services.html#style-finder">Find your style <span aria-hidden="true">↗</span></a><a class="text-link" href="services.html">Explore design services <span aria-hidden="true">↗</span></a></div></div>
+    </div>
+</section>
+<section class="section shell" aria-labelledby="rooms-heading">
+    <div class="section-heading"><div><p class="eyebrow">Room inspiration</p><h2 id="rooms-heading">Spaces to live in.</h2></div><a class="text-link" href="gallery.html">Explore the gallery <span aria-hidden="true">↗</span></a></div>
+    <div class="cards three-up">
+        <a class="visual-card" href="gallery.html?room=living-room#rooms"><div class="media"><img src="assets/photo-1615529182904-14819c35db37.webp" alt="Layered contemporary living room" loading="lazy" decoding="async"></div><div class="card-heading"><h3>Living rooms</h3><span aria-hidden="true">↗</span></div></a>
+        <a class="visual-card" href="gallery.html?room=bedroom#rooms"><div class="media"><img src="assets/photo-1616594039964-ae9021a400a0.webp" alt="Quiet bedroom with warm accents" loading="lazy" decoding="async"></div><div class="card-heading"><h3>Bedrooms</h3><span aria-hidden="true">↗</span></div></a>
+        <a class="visual-card" href="gallery.html?room=dining#rooms"><div class="media"><img src="assets/photo-1617806118233-18e1de247200.webp" alt="Contemporary dining space" loading="lazy" decoding="async"></div><div class="card-heading"><h3>Dining rooms</h3><span aria-hidden="true">↗</span></div></a>
+    </div>
+</section>
+
+<section class="section notes-band" aria-labelledby="styling-heading">
+    <div class="shell">
+        <div class="section-heading"><h2 id="styling-heading">Three ways to refresh a room.</h2></div>
+        <div class="cards three-up note-grid">
+            <article class="note-card"><h3>Layer the lighting</h3><p>Pair an overhead fixture with a lamp near the sofa. Each light gives the room a different setting, from reading to winding down.</p><a class="text-link" href="products.html?category=lighting#catalog">Explore lighting <span aria-hidden="true">↗</span></a></article>
+            <article class="note-card"><h3>Give the windows height</h3><p>Mount the curtain rod above the frame and let the panels reach the floor to draw the eye up.</p><a class="text-link" href="products.html?category=curtains#catalog">Shop window treatments <span aria-hidden="true">↗</span></a></article>
+            <article class="note-card"><h3>Mix smooth and textured finishes</h3><p>Set matte ceramics or woven textiles next to smooth wood, glass, or metal to give a neutral palette more depth.</p><a class="text-link" href="products.html?category=accessories#catalog">Browse accessories <span aria-hidden="true">↗</span></a></article>
+        </div>
+    </div>
+</section>
+</main>
+<footer class="site-footer">
+    <div class="shell">
+        <div class="footer-signup">
+            <div>
+                <h2>Get design ideas in your inbox.</h2>
+                <p>Styling ideas for everyday rooms and updates from the Luxe collection.</p>
+            </div>
+            <form class="newsletter">
+                <label class="visually-hidden" for="newsletter-email">Email address</label>
+                <div class="newsletter-row">
+                    <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="Your email address" required>
+                    <button type="submit">Join the list <span aria-hidden="true">↗</span></button>
+                </div>
+                <p class="form-status" role="status"></p>
+            </form>
+        </div>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html" aria-label="Luxe Home Décor home">LUXE<span>HOME DÉCOR</span></a>
+                <p>Furniture, lighting, and design guidance for the way you live.</p>
+            </div>
+            <nav aria-label="Shop categories">
+                <h2>Shop</h2>
+                <a href="products.html?category=furniture#catalog">Furniture</a>
+                <a href="products.html?category=lighting#catalog">Lighting</a>
+                <a href="products.html?category=wall-art#catalog">Wall art</a>
+                <a href="products.html?category=curtains#catalog">Window treatments</a>
+                <a href="products.html?category=accessories#catalog">Décor &amp; accessories</a>
+            </nav>
+            <nav aria-label="Design studio">
+                <h2>Design Studio</h2>
+                <a href="services.html">Design services</a>
+                <a href="gallery.html">Room inspiration</a>
+                <a href="about.html">Our story</a>
+                <a href="services.html#style-finder">Style Finder</a>
+                <a href="contact.html#consultation">Request a consultation</a>
+            </nav>
+            <nav aria-label="Customer support">
+                <h2>Customer Care</h2>
+                <a href="contact.html#inquiry">Product &amp; order inquiries</a>
+                <a href="contact.html#faq">Frequently asked questions</a>
+                <a href="assets/luxe-design-guide.pdf" download>Download the design guide <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© Luxe Home Décor</span>
+            <span>United States · USD $</span>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
+</body>
 </html>

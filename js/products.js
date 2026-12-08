@@ -1,267 +1,260 @@
-// ===================================
-// Products Page JavaScript
-// ===================================
+"use strict";
 
-document.addEventListener('DOMContentLoaded', function() {
-    initProductFilters();
-    initSortFilter();
-    initQuickView();
-    initWishlist();
-    initLoadMore();
+const cards = [...document.querySelectorAll("[data-product]")];
+const grid = document.getElementById("products-grid");
+const categories = [...document.querySelectorAll("[data-category-filter]")];
+const search = document.getElementById("catalog-search");
+const color = document.getElementById("color-filter");
+const sort = document.getElementById("sort-filter");
+const savedFilter = document.getElementById("saved-filter");
+const savedCount = document.getElementById("saved-count");
+const count = document.getElementById("product-count");
+const empty = document.getElementById("empty-products");
+const loadMore = document.getElementById("load-more");
+const status = document.getElementById("shop-status");
+const favoritesKey = "luxe-saved";
+const savedProducts = storage.read(favoritesKey, []);
+const favorites = new Set(Array.isArray(savedProducts) ? savedProducts : []);
+let bag = readBag();
+const pageSize = 9;
+let limit = pageSize;
+let savedOnly = false;
+const params = new URLSearchParams(location.search);
+const featuredPiece = cards.find(card => card.dataset.product === params.get("piece"));
+let category = categories.map(button => button.dataset.categoryFilter).includes(params.get("category")) ?
+    params.get("category") : "all";
+if (featuredPiece) {
+    category = featuredPiece.dataset.category;
+}
+
+function cardName(card) {
+    return card.querySelector("h2").textContent;
+}
+
+function updateCatalog() {
+    const term = search.value.trim().toLowerCase();
+    const matches = cards.filter(card =>
+        (category === "all" || card.dataset.category === category) &&
+        (!color.value || card.dataset.color === color.value.toLowerCase()) &&
+        (!savedOnly || favorites.has(card.dataset.product)) &&
+        (!term || `${cardName(card)} ${card.querySelector(".product-description").textContent} ${card.querySelector(".product-category").textContent} ${card.dataset.color}`.toLowerCase().includes(term))
+    );
+
+    if (sort.value === "price-low") matches.sort((a, b) => a.dataset.price - b.dataset.price);
+    if (sort.value === "price-high") matches.sort((a, b) => b.dataset.price - a.dataset.price);
+    if (sort.value === "name") matches.sort((a, b) => cardName(a).localeCompare(cardName(b), "en-US"));
+
+    const visible = matches.slice(0, limit);
+    cards.forEach(card => { card.hidden = !visible.includes(card); });
+    if (visible.some((card, index) => grid.children[index] !== card)) {
+        const active = document.activeElement;
+        grid.prepend(...visible);
+        if (active instanceof HTMLElement && grid.contains(active) && !active.closest("[hidden]")) {
+            active.focus({ preventScroll: true });
+        }
+    }
+
+    categories.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.categoryFilter === category)));
+    count.textContent = `Showing ${visible.length} of ${matches.length} ${matches.length === 1 ? "piece" : "pieces"}`;
+    empty.hidden = matches.length !== 0;
+    loadMore.hidden = matches.length <= limit;
+    savedCount.textContent = cards.filter(card => favorites.has(card.dataset.product)).length;
+}
+
+function changeFilters() {
+    limit = pageSize;
+    updateCatalog();
+}
+
+categories.forEach(button => button.addEventListener("click", () => {
+    category = button.dataset.categoryFilter;
+    changeFilters();
+}));
+search.addEventListener("input", changeFilters);
+color.addEventListener("change", changeFilters);
+sort.addEventListener("change", changeFilters);
+savedFilter.addEventListener("click", () => {
+    savedOnly = !savedOnly;
+    savedFilter.setAttribute("aria-pressed", String(savedOnly));
+    changeFilters();
+});
+document.getElementById("reset-filters").addEventListener("click", () => {
+    category = "all";
+    search.value = "";
+    color.value = "";
+    sort.value = "featured";
+    savedOnly = false;
+    savedFilter.setAttribute("aria-pressed", "false");
+    changeFilters();
+    search.focus();
+});
+loadMore.addEventListener("click", () => {
+    const previousLimit = limit;
+    limit += pageSize;
+    updateCatalog();
+    [...grid.querySelectorAll(".product-card:not([hidden])")][previousLimit]?.querySelector("[data-quick-view]")?.focus();
 });
 
-// ===================================
-// Category Filter
-// ===================================
+const quick = document.getElementById("quick-view");
+const quickStatus = document.getElementById("quick-status");
+const bagDialog = document.getElementById("bag");
+const bagItems = document.getElementById("bag-items");
+const bagEmpty = document.getElementById("bag-empty");
+const bagSummary = document.getElementById("bag-summary");
+const bagLink = document.querySelector(".bag-link");
+let selected;
 
-function initProductFilters() {
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const products = document.querySelectorAll('.product-card');
-    const productCount = document.getElementById('product-count');
-    
-    if (filterButtons.length === 0) return;
-    
-    filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const category = this.getAttribute('data-category');
-            
-            // Update active state
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-            
-            // Filter products
-            let visibleCount = 0;
-            products.forEach(product => {
-                const productCategory = product.getAttribute('data-category');
-                
-                if (category === 'all' || productCategory === category) {
-                    product.style.display = 'block';
-                    visibleCount++;
-                } else {
-                    product.style.display = 'none';
-                }
-            });
-            
-            // Update count
-            if (productCount) {
-                productCount.innerHTML = `Showing <strong>${visibleCount}</strong> products`;
-            }
-        });
+function updateFavorite(card) {
+    const favorite = card.querySelector("[data-favorite]");
+    const saved = favorites.has(card.dataset.product);
+    favorite.setAttribute("aria-pressed", String(saved));
+    favorite.setAttribute("aria-label", `${saved ? "Remove from saved pieces:" : "Save"} ${cardName(card)}`);
+}
+
+function updateBagControls() {
+    updateBagCount(bag);
+    cards.forEach(card => {
+        const item = bag.find(entry => entry.id === card.dataset.product);
+        const button = card.querySelector("[data-add]");
+        button.textContent = item ? `In bag (${item.quantity}) · Add one` : "Add to bag +";
+        button.setAttribute("aria-label", item ? `Add another ${cardName(card)}` : `Add ${cardName(card)} to bag`);
     });
 }
 
-// ===================================
-// ===================================
-// Sort Filter
-// ===================================
-
-function initSortFilter() {
-    const sortSelect = document.getElementById('sort-filter');
-    const productsGrid = document.getElementById('products-grid');
-    
-    if (!sortSelect || !productsGrid) return;
-    
-    sortSelect.addEventListener('change', function() {
-        const sortValue = this.value;
-        const products = Array.from(productsGrid.querySelectorAll('.product-card'));
-        
-        products.sort((a, b) => {
-            switch (sortValue) {
-                case 'price-low':
-                    return getPrice(a) - getPrice(b);
-                case 'price-high':
-                    return getPrice(b) - getPrice(a);
-                case 'name':
-                    return getTitle(a).localeCompare(getTitle(b));
-                default:
-                    return 0;
-            }
-        });
-        
-        // Re-append sorted products
-        products.forEach(product => productsGrid.appendChild(product));
-    });
-    
-    function getPrice(product) {
-        const priceText = product.querySelector('.product-price').textContent;
-        return parseInt(priceText.replace(/[^0-9]/g, ''));
-    }
-    
-    function getTitle(product) {
-        return product.querySelector('.product-title').textContent;
-    }
+function showQuickView(card) {
+    selected = card;
+    const image = card.querySelector("img").cloneNode();
+    image.alt = cardName(card);
+    image.loading = "eager";
+    quick.querySelector(".quick-image").replaceChildren(image);
+    quick.querySelector("#quick-title").textContent = cardName(card);
+    quick.querySelector(".quick-category").textContent = card.querySelector(".product-category").textContent;
+    quick.querySelector(".quick-description").textContent = card.querySelector(".product-description").textContent;
+    quick.querySelector(".quick-price").replaceChildren(...[...card.querySelector(".product-price").childNodes].map(node => node.cloneNode(true)));
+    const finish = card.dataset.color;
+    quick.querySelector(".quick-color").textContent = `Color: ${finish[0].toUpperCase() + finish.slice(1)}`;
+    quickStatus.textContent = "";
+    quick.showModal();
 }
 
-// ===================================
-// Quick View Modal
-// ===================================
-
-function initQuickView() {
-    const quickViewButtons = document.querySelectorAll('.quick-view');
-    const modal = document.getElementById('quick-view-modal');
-    const closeBtn = document.getElementById('modal-close');
-    
-    if (!modal) return;
-    
-    const productData = {
-        1: {
-            image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80',
-            category: 'Furniture',
-            title: 'Luxe Velvet Sofa',
-            rating: 4.5,
-            price: '$1,299',
-            description: 'This premium 3-seater sofa features soft velvet upholstery in a rich beige tone. Hand-crafted hardwood frame ensures durability, while high-density foam cushions provide exceptional comfort. Perfect for modern and classic interiors alike.',
-            sku: 'LH-SOFA-001'
-        }
-        // Add more products as needed
-    };
-    
-    quickViewButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const productId = this.getAttribute('data-product');
-            const card = this.closest('.product-card');
-            
-            // Get product info from card
-            const image = card.querySelector('.product-image img').src;
-            const category = card.querySelector('.product-category').textContent;
-            const title = card.querySelector('.product-title').textContent;
-            const price = card.querySelector('.product-price').textContent;
-            const description = card.querySelector('.product-description').textContent;
-            
-            // Populate modal
-            document.getElementById('modal-product-image').src = image;
-            document.getElementById('modal-category').textContent = category;
-            document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-price').textContent = price;
-            document.getElementById('modal-description').textContent = description;
-            document.getElementById('modal-cat-link').textContent = category;
-            
-            // Show modal
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        });
-    });
-    
-    // Close modal
-    if (closeBtn) {
-        closeBtn.addEventListener('click', closeModal);
+function addToBag(card, feedback) {
+    const id = card.dataset.product;
+    const existing = bag.find(item => item.id === id);
+    if (existing?.quantity === 99) {
+        feedback.textContent = "Maximum quantity reached for this piece.";
+        return;
     }
-    
-    const overlay = modal.querySelector('.modal-overlay');
-    if (overlay) {
-        overlay.addEventListener('click', closeModal);
+    if (existing) {
+        existing.quantity++;
+    } else {
+        bag.push({ id, name: cardName(card), price: Number(card.dataset.price), quantity: 1 });
     }
-    
-    function closeModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-    
-    // Quantity selector
-    const minusBtn = modal.querySelector('.qty-btn.minus');
-    const plusBtn = modal.querySelector('.qty-btn.plus');
-    const qtyInput = document.getElementById('modal-quantity');
-    
-    if (minusBtn && plusBtn && qtyInput) {
-        minusBtn.addEventListener('click', () => {
-            const value = parseInt(qtyInput.value);
-            if (value > 1) qtyInput.value = value - 1;
-        });
-        
-        plusBtn.addEventListener('click', () => {
-            const value = parseInt(qtyInput.value);
-            qtyInput.value = value + 1;
-        });
-    }
+    const persisted = storage.write(bagKey, bag);
+    updateBagControls();
+    feedback.textContent = persisted ? `${cardName(card)} added to your bag.` :
+        `${cardName(card)} added for this page. Browser storage is unavailable.`;
 }
 
-// ===================================
-// Wishlist Functionality
-// ===================================
-
-function initWishlist() {
-    const wishlistButtons = document.querySelectorAll('.add-to-wishlist');
-    
-    wishlistButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const icon = this.querySelector('i');
-            
-            if (icon.classList.contains('far')) {
-                icon.classList.remove('far');
-                icon.classList.add('fas');
-                showNotification('Added to wishlist!', 'success');
-            } else {
-                icon.classList.remove('fas');
-                icon.classList.add('far');
-                showNotification('Removed from wishlist', 'success');
-            }
-        });
-    });
-}
-
-// ===================================
-// Add to Cart
-// ===================================
-
-const addToCartButtons = document.querySelectorAll('.btn-add-cart');
-addToCartButtons.forEach(button => {
-    button.addEventListener('click', function() {
-        const product = this.closest('.product-card');
-        const title = product.querySelector('.product-title').textContent;
-        
-        // Update cart count
-        const cartCount = document.querySelector('.cart-count');
-        if (cartCount) {
-            const currentCount = parseInt(cartCount.textContent);
-            cartCount.textContent = currentCount + 1;
-        }
-        
-        showNotification(`"${title}" added to cart!`, 'success');
+cards.forEach(card => {
+    updateFavorite(card);
+    card.querySelector("[data-quick-view]").addEventListener("click", () => showQuickView(card));
+    card.querySelector("[data-add]").addEventListener("click", () => addToBag(card, status));
+    card.querySelector("[data-favorite]").addEventListener("click", () => {
+        const id = card.dataset.product;
+        if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+        const persisted = storage.write(favoritesKey, [...favorites]);
+        updateFavorite(card);
+        updateCatalog();
+        if (card.hidden) savedFilter.focus();
+        status.textContent = persisted ? "" : "Browser storage is unavailable. Saved pieces will reset when you leave this page.";
     });
 });
+document.getElementById("quick-add").addEventListener("click", () => addToBag(selected, quickStatus));
 
-// ===================================
-// Load More Products
-// ===================================
+function quantityButton(item, change) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "icon-button";
+    button.textContent = change === 1 ? "+" : "−";
+    button.dataset.id = item.id;
+    button.dataset.change = change;
+    button.setAttribute("aria-label", `${change === 1 ? "Add one" : item.quantity === 1 ? "Remove" : "Remove one"} ${item.name}`);
+    button.disabled = change === 1 && item.quantity >= 99;
+    return button;
+}
 
-function initLoadMore() {
-    const loadMoreBtn = document.getElementById('load-more');
-    
-    if (!loadMoreBtn) return;
-    
-    loadMoreBtn.addEventListener('click', function() {
-        // Simulate loading more products
-        this.textContent = 'Loading...';
-        
-        setTimeout(() => {
-            showNotification('All products loaded!', 'success');
-            this.style.display = 'none';
-        }, 1000);
+function renderBag() {
+    bagItems.replaceChildren();
+    bag.forEach(item => {
+        const row = document.createElement("li");
+        const name = document.createElement("strong");
+        const pricing = document.createElement("p");
+        const details = document.createElement("div");
+        const quantity = document.createElement("div");
+        const amount = document.createElement("output");
+        name.textContent = item.name;
+        pricing.textContent = usd.format(item.price) + " each";
+        pricing.className = "small";
+        details.append(name, pricing);
+        quantity.className = "bag-quantity";
+        amount.value = item.quantity;
+        amount.setAttribute("aria-label", "Quantity");
+        quantity.append(quantityButton(item, -1), amount, quantityButton(item, 1));
+        row.append(details, quantity);
+        bagItems.append(row);
     });
+    bagEmpty.hidden = bag.length > 0;
+    bagSummary.hidden = bag.length === 0;
+    document.getElementById("bag-total").textContent = usd.format(bag.reduce((total, item) => total + item.price * item.quantity, 0));
 }
 
-// Utility function (if not already defined in main.js)
-function showNotification(message, type = 'success') {
-    const notification = document.createElement('div');
-    notification.className = `notification ${type}`;
-    notification.textContent = message;
-    notification.style.cssText = `
-        position: fixed;
-        top: 100px;
-        right: 20px;
-        background-color: ${type === 'success' ? '#d4edda' : '#f8d7da'};
-        color: ${type === 'success' ? '#155724' : '#721c24'};
-        padding: 1rem 2rem;
-        border-radius: 4px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        z-index: 10000;
-        animation: slideIn 0.3s ease;
-    `;
-    
-    document.body.appendChild(notification);
-    
-    setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease';
-        setTimeout(() => notification.remove(), 300);
-    }, 3000);
+bagItems.addEventListener("click", event => {
+    const button = event.target.closest("[data-change]");
+    if (!button) return;
+    const index = bag.findIndex(item => item.id === button.dataset.id);
+    if (index < 0) return;
+    bag[index].quantity += Number(button.dataset.change);
+    if (!bag[index].quantity) bag.splice(index, 1);
+    storage.write(bagKey, bag);
+    updateBagControls();
+    renderBag();
+    const updated = [...bagItems.querySelectorAll("[data-change]")].find(control =>
+        control.dataset.id === button.dataset.id && control.dataset.change === button.dataset.change && !control.disabled
+    );
+    (updated || bagItems.querySelector("button") || bagDialog.querySelector(".bag-back")).focus();
+});
+
+function openBag() {
+    renderBag();
+    bagDialog.showModal();
 }
+bagLink.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openBag();
+});
+bagDialog.addEventListener("close", () => {
+    if (document.activeElement === document.body) bagLink.focus();
+});
+window.addEventListener("storage", event => {
+    if (event.key !== bagKey && event.key !== null) return;
+    bag = readBag();
+    updateBagControls();
+    if (bagDialog.open) renderBag();
+});
+window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    bag = readBag();
+    updateBagControls();
+    if (bagDialog.open) renderBag();
+});
+
+updateCatalog();
+updateBagControls();
+if (params.get("view") === "bag") {
+    openBag();
+} else if (featuredPiece) {
+    featuredPiece.querySelector("[data-quick-view]").focus({ preventScroll: true });
+    showQuickView(featuredPiece);
+}
+if (location.hash === "#catalog-search") search.focus({ preventScroll: true });

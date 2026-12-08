@@ -1,377 +1,116 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en-US">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Learn about Luxe Home Décor - our story, mission, and commitment to transforming spaces with timeless elegance.">
-    <title>About Us - Luxe Home Décor</title>
-
-    <!-- Preload Critical CSS -->
-    <link rel="preload" href="css/style.css" as="style">
-    <link rel="preload" href="css/pages.css" as="style">
-    
-    <!-- Fonts with display swap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"></noscript>
-
-    <!-- Font Awesome - Defer -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-
-    <!-- CSS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Meet the design philosophy behind Luxe Home Décor and the Luxe Design Studio.">
+    <meta name="theme-color" content="#525640">
+    <title>Our Story | Luxe Home Décor</title>
+    <link rel="icon" href="assets/luxe.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/pages.css">
-</head>
-
-<body>
-
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-content">
-                <a href="index.html" class="logo">
-                    <i class="fas fa-home"></i>
-                    <span>Luxe Home</span>
-                </a>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html" class="active">About</a></li>
-                    <li><a href="products.html">Collections</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-                <div class="nav-right">
-                    <a href="#" class="nav-icon"><i class="fas fa-search"></i></a>
-                    <a href="#" class="nav-icon cart-icon"><i class="fas fa-shopping-bag"></i><span
-                            class="cart-badge">0</span></a>
-                    <button class="menu-toggle" id="menuToggle"
-                        aria-label="Toggle menu"><span></span><span></span><span></span></button>
-                </div>
-            </div>
-        </div>
-    </nav>
-    <div class="mobile-nav" id="mobileNav">
-        <ul class="mobile-nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="products.html">Collections</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </div>
-    <div class="menu-overlay" id="menuOverlay"></div>
-
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="page-header-bg">
-            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=80" alt="About Us">
-            <div class="page-header-overlay"></div>
-        </div>
-        <div class="page-header-content">
-            <h1>About Us</h1>
-            <div class="breadcrumb">
-                <a href="index.html">Home</a>
-                <span>/</span>
-                <span>About</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Brand Story -->
-    <section class="brand-story section">
-        <div class="container">
-            <div class="story-grid">
-                <div class="story-image">
-                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="Our Story">
-                    <div class="story-badge">
-                        <span class="badge-number">15+</span>
-                        <span class="badge-text">Years of Excellence</span>
-                    </div>
-                </div>
-                <div class="story-content">
-                    <span class="section-subtitle">Our Story</span>
-                    <h2 class="section-title">Crafting Beautiful Spaces Since 2011</h2>
-                    <p>At Luxe Home Décor, we believe that every space tells a story. Founded with a passion for
-                        timeless design and exceptional craftsmanship, we have been transforming houses into homes for
-                        over 15 years.</p>
-                    <p>Our journey began with a simple vision: to make luxury home décor accessible to those who
-                        appreciate beauty, quality, and artistry. Today, we are proud to be a trusted name in interior
-                        design, serving clients across the nation with our curated collections and personalized
-                        services.</p>
-                    <p>Every piece in our collection is carefully selected to embody elegance, functionality, and
-                        enduring style. We work with renowned designers and artisans worldwide to bring you furniture,
-                        art, and accessories that elevate your living experience.</p>
-                    <div class="signature">
-                        <img src="https://i.pravatar.cc/100?img=12" alt="Founder" class="signature-image">
-                        <div>
-                            <h4>Alexandra Sterling</h4>
-                            <span>Founder & Creative Director</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Mission & Vision -->
-    <section class="mission-vision section section-alt">
-        <div class="container">
-            <div class="mv-grid">
-                <div class="mv-card">
-                    <div class="mv-icon">
-                        <i class="fas fa-bullseye"></i>
-                    </div>
-                    <h3>Our Mission</h3>
-                    <p>To inspire and empower people to create beautiful, personalized living spaces that reflect their
-                        unique style and enhance their quality of life through exceptional design and unparalleled
-                        customer service.</p>
-                </div>
-                <div class="mv-card">
-                    <div class="mv-icon">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                    <h3>Our Vision</h3>
-                    <p>To be the world's leading destination for luxury home décor, recognized for our commitment to
-                        sustainability, innovation in design, and our ability to transform ordinary spaces into
-                        extraordinary experiences.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Us -->
-    <section class="why-choose section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">The Luxe Difference</span>
-                <h2 class="section-title">Why Choose Us</h2>
-            </div>
-
-            <div class="choose-grid">
-                <div class="choose-card">
-                    <div class="choose-icon">
-                        <i class="fas fa-gem"></i>
-                    </div>
-                    <h3>Premium Quality</h3>
-                    <p>Every piece is crafted from the finest materials with meticulous attention to detail. We partner
-                        only with artisans and manufacturers who share our commitment to excellence.</p>
-                </div>
-
-                <div class="choose-card">
-                    <div class="choose-icon">
-                        <i class="fas fa-paint-brush"></i>
-                    </div>
-                    <h3>Expert Design Team</h3>
-                    <p>Our award-winning designers bring decades of combined experience in interior styling, space
-                        planning, and custom furniture design to every project.</p>
-                </div>
-
-                <div class="choose-card">
-                    <div class="choose-icon">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h3>Personalized Service</h3>
-                    <p>We believe in building lasting relationships. From consultation to installation, we provide
-                        dedicated support tailored to your unique needs and preferences.</p>
-                </div>
-
-                <div class="choose-card">
-                    <div class="choose-icon">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <h3>Sustainable Practices</h3>
-                    <p>We are committed to environmental responsibility, sourcing eco-friendly materials and supporting
-                        sustainable manufacturing practices whenever possible.</p>
-                </div>
-
-                <div class="choose-card">
-                    <div class="choose-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h3>Global Inspiration</h3>
-                    <p>Our collections draw from design traditions around the world, offering you access to unique
-                        pieces that tell stories and spark conversation.</p>
-                </div>
-
-                <div class="choose-card">
-                    <div class="choose-icon">
-                        <i class="fas fa-certificate"></i>
-                    </div>
-                    <h3>Quality Guarantee</h3>
-                    <p>We stand behind every product we sell with comprehensive warranties and a satisfaction guarantee
-                        that ensures your complete peace of mind.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trust Indicators -->
-    <section class="trust-indicators section section-alt">
-        <div class="container">
-            <div class="trust-grid">
-                <div class="trust-item">
-                    <div class="trust-number" data-count="15">0</div>
-                    <div class="trust-label">Years of Experience</div>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-number" data-count="5000">0</div>
-                    <div class="trust-label">Happy Clients</div>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-number" data-count="12000">0</div>
-                    <div class="trust-label">Projects Completed</div>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-number" data-count="50">0</div>
-                    <div class="trust-label">Design Awards</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Our Values -->
-    <section class="values section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">What We Stand For</span>
-                <h2 class="section-title">Our Core Values</h2>
-            </div>
-
-            <div class="values-grid">
-                <div class="value-item">
-                    <span class="value-number">01</span>
-                    <h3>Excellence</h3>
-                    <p>We pursue excellence in everything we do, from product selection to customer service.</p>
-                </div>
-                <div class="value-item">
-                    <span class="value-number">02</span>
-                    <h3>Integrity</h3>
-                    <p>Honesty and transparency guide our relationships with clients, partners, and team members.</p>
-                </div>
-                <div class="value-item">
-                    <span class="value-number">03</span>
-                    <h3>Innovation</h3>
-                    <p>We embrace creativity and continuously seek new ways to enhance the home décor experience.</p>
-                </div>
-                <div class="value-item">
-                    <span class="value-number">04</span>
-                    <h3>Passion</h3>
-                    <p>Our love for design drives us to create spaces that inspire and delight every day.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section section section-alt">
-        <div class="container">
-            <div class="cta-content">
-                <h2>Ready to Transform Your Space?</h2>
-                <p>Let our experts help you create the home of your dreams</p>
-                <div class="cta-buttons">
-                    <a href="contact.html" class="btn btn-primary">Schedule Consultation</a>
-                    <a href="products.html" class="btn btn-secondary">View Collections</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="footer-logo">
-                        <i class="fas fa-home"></i>
-                        <span>Luxe Home</span>
-                    </div>
-                    <p>Transform your space with our curated collection of premium home décor and expert interior design
-                        services.</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="products.html">Collections</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Services</h3>
-                    <ul>
-                        <li><a href="services.html#interior-styling">Interior Styling</a></li>
-                        <li><a href="services.html#custom-furniture">Custom Furniture</a></li>
-                        <li><a href="services.html#space-planning">Space Planning</a></li>
-                        <li><a href="services.html#installation">Installation Support</a></li>
-                        <li><a href="contact.html#consultation">Free Consultation</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Contact Info</h3>
-                    <ul class="contact-info">
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>123 Design Street, NY 10001</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone"></i>
-                            <span>+1 (555) 123-4567</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <span>info@luxehome.com</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-clock"></i>
-                            <span>Mon - Sat: 9AM - 6PM</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Luxe Home Décor. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                    <a href="#">Sitemap</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/15551234567" class="whatsapp-float" target="_blank" rel="noopener"
-        aria-label="Chat on WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <!-- Back to Top -->
-    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- JavaScript -->
     <script src="js/main.js" defer></script>
-</body>
+</head>
+<body class="page-about">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announcement"><a href="services.html">Make room for better living <span aria-hidden="true">↗</span> Explore design services</a></div>
+<header class="site-header" id="top">
+    <div class="shell header-inner">
+        <a class="logo" href="index.html" aria-label="Luxe Home Décor home">LUXE<span>HOME DÉCOR</span></a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="services.html">Design Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html" aria-current="page">Our Story</a>
+                <a href="contact.html">Contact</a></nav>
+        <div class="header-actions">
+            <a class="icon-button" href="products.html#catalog-search" aria-label="Search the shop"><span class="icon icon-search" aria-hidden="true"></span></a>
+            <a class="icon-button bag-link" href="products.html?view=bag#catalog" aria-label="View shopping bag"><span class="icon icon-bag" aria-hidden="true"></span><span class="bag-count" aria-hidden="true">0</span></a>
+            <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span class="icon icon-menu" aria-hidden="true"></span></button>
+        </div>
+    </div>
+</header>
+<main id="main" tabindex="-1">
 
+<section class="shell feature editorial-hero">
+    <div class="feature-copy"><p class="eyebrow">Our story</p><h1>Good design.<br><em>Real life.</em></h1><p class="lead">Luxe brings furniture, décor, and design guidance together for spaces that feel easy to live in.</p></div>
+    <div class="media"><img src="assets/photo-1618221195710-dd6b41faaea6.webp" alt="Interior with natural finishes and layered neutrals" fetchpriority="high"></div>
+</section>
+<section class="section shell manifesto">
+    <div><p class="eyebrow">The Luxe approach</p><h2>Well chosen.<br>Well lived in.</h2></div>
+    <div><p class="lead">A room becomes yours over time. The best pieces make daily life easier and look even better alongside the things you already love.</p><p>We start with how a space needs to work, then look for materials, shapes, and finishes that feel right together. The collection is one place to start. The design studio is here when you want a second set of eyes.</p></div>
+</section>
+<section class="section studio-band">
+    <div class="shell">
+        <div class="section-heading"><div><p class="eyebrow">What guides us</p><h2>Three things we look for.</h2></div></div>
+        <div class="cards three-up principles">
+            <article><h3>Materials with character</h3><p>Textiles with texture, finishes with depth, and details worth seeing up close.</p></article>
+            <article><h3>Comfort you can see</h3><p>Thoughtful scale, useful layouts, and an easy place to land at the end of the day.</p></article>
+            <article><h3>Room to make it yours</h3><p>Pieces that sit naturally alongside what you own, collect, and bring home next.</p></article>
+        </div>
+    </div>
+</section>
+<section class="section shell manifesto approach-notes" aria-labelledby="approach-heading">
+    <div><h2 id="approach-heading">How we choose pieces.</h2><p class="lead">A piece earns its place when it works in the room and feels good to use every day.</p></div>
+    <dl>
+        <div><dt>Scale and proportion</dt><dd>We think about how furniture sits beside the sofa, across from a window, or along your usual path through the room.</dd></div>
+        <div><dt>Materials and finish</dt><dd>Wood grain, linen weave, and ceramic glaze give familiar shapes a different feel up close.</dd></div>
+        <div><dt>Room to add on</dt><dd>A neutral anchor piece gives you room to change the artwork, lighting, or textiles over time.</dd></div>
+    </dl>
+</section>
+<section class="inset shell"><div class="inset-inner"><div><h2>Explore the collection.</h2><p>Find furniture, lighting, and accents to build a room around.</p></div><a class="button button-light" href="products.html">Browse the shop<span aria-hidden="true">↗</span></a></div></section>
+
+</main>
+<footer class="site-footer">
+    <div class="shell">
+        <div class="footer-signup">
+            <div>
+                <h2>Get design ideas in your inbox.</h2>
+                <p>Styling ideas for everyday rooms and updates from the Luxe collection.</p>
+            </div>
+            <form class="newsletter">
+                <label class="visually-hidden" for="newsletter-email">Email address</label>
+                <div class="newsletter-row">
+                    <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="Your email address" required>
+                    <button type="submit">Join the list <span aria-hidden="true">↗</span></button>
+                </div>
+                <p class="form-status" role="status"></p>
+            </form>
+        </div>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html" aria-label="Luxe Home Décor home">LUXE<span>HOME DÉCOR</span></a>
+                <p>Furniture, lighting, and design guidance for the way you live.</p>
+            </div>
+            <nav aria-label="Shop categories">
+                <h2>Shop</h2>
+                <a href="products.html?category=furniture#catalog">Furniture</a>
+                <a href="products.html?category=lighting#catalog">Lighting</a>
+                <a href="products.html?category=wall-art#catalog">Wall art</a>
+                <a href="products.html?category=curtains#catalog">Window treatments</a>
+                <a href="products.html?category=accessories#catalog">Décor &amp; accessories</a>
+            </nav>
+            <nav aria-label="Design studio">
+                <h2>Design Studio</h2>
+                <a href="services.html">Design services</a>
+                <a href="gallery.html">Room inspiration</a>
+                <a href="about.html">Our story</a>
+                <a href="services.html#style-finder">Style Finder</a>
+                <a href="contact.html#consultation">Request a consultation</a>
+            </nav>
+            <nav aria-label="Customer support">
+                <h2>Customer Care</h2>
+                <a href="contact.html#inquiry">Product &amp; order inquiries</a>
+                <a href="contact.html#faq">Frequently asked questions</a>
+                <a href="assets/luxe-design-guide.pdf" download>Download the design guide <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© Luxe Home Décor</span>
+            <span>United States · USD $</span>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
+</body>
 </html>

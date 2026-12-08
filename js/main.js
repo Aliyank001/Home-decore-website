@@ -1,426 +1,164 @@
-// ===================================
-// Main JavaScript for Luxe Home Décor
-// ===================================
+"use strict";
 
-// Initialize on DOM Content Loaded
-document.addEventListener('DOMContentLoaded', function() {
-    initNavbar();
-    initMobileMenu();
-    initTestimonialSlider();
-    initBackToTop();
-    initNewsletterForm();
-    initContactForm();
-    initConsultationForm();
-    initFAQ();
-    initScrollAnimations();
-    initTrustCounters();
+const storage = {
+    read(key, fallback) {
+        try {
+            return JSON.parse(localStorage.getItem(key)) ?? fallback;
+        } catch {
+            return fallback;
+        }
+    },
+    write(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+        } catch {
+            return false;
+        }
+    },
+};
+
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const bagKey = "luxe-bag";
+const readBag = () => {
+    const stored = storage.read(bagKey, []);
+    return Array.isArray(stored) ? stored.filter(item => item && typeof item.id === "string" &&
+        typeof item.name === "string" && Number.isFinite(item.price) && item.price >= 0 &&
+        Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 99) : [];
+};
+
+function updateBagCount(bag = readBag()) {
+    const count = bag.reduce((total, item) => total + item.quantity, 0);
+    document.querySelectorAll(".bag-link").forEach(link => {
+        link.querySelector(".bag-count").textContent = count;
+        link.setAttribute("aria-label", `View shopping bag, ${count} ${count === 1 ? "item" : "items"}`);
+    });
+}
+
+updateBagCount();
+window.addEventListener("pageshow", () => updateBagCount());
+window.addEventListener("storage", event => {
+    if (event.key === bagKey || event.key === null) updateBagCount();
 });
 
-// ===================================
-// Navbar Functionality
-// ===================================
+const menu = document.querySelector(".menu-toggle");
+const navigation = document.getElementById("main-nav");
 
-function initNavbar() {
-    const navbar = document.getElementById('navbar');
-    
-    if (!navbar) return;
-    
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
+function setMenu(open) {
+    navigation.classList.toggle("is-open", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+}
+
+menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") === "false"));
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && navigation.classList.contains("is-open")) {
+        setMenu(false);
+        menu.focus();
+    }
+});
+document.addEventListener("click", event => {
+    if (!event.target.closest(".site-header") || event.target.closest(".main-nav a")) setMenu(false);
+});
+matchMedia("(max-width: 850px)").addEventListener("change", () => setMenu(false));
+
+document.querySelectorAll("dialog").forEach(dialog => {
+    dialog.addEventListener("click", event => {
+        if (event.target.closest("[data-close]") || event.target === dialog) dialog.close();
+    });
+});
+
+document.querySelectorAll(".newsletter").forEach(form => {
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        const email = form.elements.email.value.trim().toLowerCase();
+        const saved = storage.read("luxe-newsletter", []);
+        const addresses = Array.isArray(saved) ? saved : [];
+        const status = form.querySelector(".form-status");
+
+        if (addresses.includes(email)) {
+            status.textContent = "This email is already on the demo list in this browser.";
+        } else if (storage.write("luxe-newsletter", [...addresses, email])) {
+            status.textContent = "Email saved to the demo list in this browser.";
         } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
-}
-
-// ===================================
-// Mobile Menu
-// ===================================
-
-function initMobileMenu() {
-    const menuToggle = document.getElementById('menuToggle');
-    const mobileNav = document.getElementById('mobileNav');
-    const menuOverlay = document.getElementById('menuOverlay');
-    const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
-    
-    if (!menuToggle || !mobileNav || !menuOverlay) return;
-    
-    // Toggle menu
-    function toggleMenu() {
-        menuToggle.classList.toggle('active');
-        mobileNav.classList.toggle('active');
-        menuOverlay.classList.toggle('active');
-        
-        if (mobileNav.classList.contains('active')) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-    }
-    
-    // Menu toggle click
-    menuToggle.addEventListener('click', toggleMenu);
-    
-    // Overlay click closes menu
-    menuOverlay.addEventListener('click', toggleMenu);
-    
-    // Close menu when link is clicked
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', toggleMenu);
-    });
-}
-
-// ===================================
-// Testimonial Slider
-// ===================================
-
-function initTestimonialSlider() {
-    const wrapper = document.getElementById('testimonials-wrapper');
-    const dotsContainer = document.getElementById('testimonial-dots');
-    const prevBtn = document.getElementById('prev-testimonial');
-    const nextBtn = document.getElementById('next-testimonial');
-    
-    if (!wrapper || !dotsContainer) return;
-    
-    const cards = wrapper.querySelectorAll('.testimonial-card');
-    let currentIndex = 0;
-    
-    // Create dots
-    cards.forEach((_, index) => {
-        const dot = document.createElement('div');
-        dot.classList.add('dot');
-        if (index === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goToSlide(index));
-        dotsContainer.appendChild(dot);
-    });
-    
-    const dots = dotsContainer.querySelectorAll('.dot');
-    
-    function goToSlide(index) {
-        currentIndex = index;
-        wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
-        updateDots();
-    }
-    
-    function updateDots() {
-        dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentIndex);
-        });
-    }
-    
-    function nextSlide() {
-        currentIndex = (currentIndex + 1) % cards.length;
-        goToSlide(currentIndex);
-    }
-    
-    function prevSlide() {
-        currentIndex = (currentIndex - 1 + cards.length) % cards.length;
-        goToSlide(currentIndex);
-    }
-    
-    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
-    
-    // Auto-play
-    setInterval(nextSlide, 5000);
-}
-
-// ===================================
-// Back to Top Button
-// ===================================
-
-function initBackToTop() {
-    const backToTopBtn = document.getElementById('back-to-top');
-    
-    if (!backToTopBtn) return;
-    
-    window.addEventListener('scroll', function() {
-        if (window.scrollY > 300) {
-            backToTopBtn.classList.add('show');
-        } else {
-            backToTopBtn.classList.remove('show');
-        }
-    });
-    
-    backToTopBtn.addEventListener('click', function() {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-}
-
-// ===================================
-// Newsletter Form
-// ===================================
-
-function initNewsletterForm() {
-    const form = document.getElementById('newsletter-form');
-    
-    if (!form) return;
-    
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const email = form.querySelector('input[type="email"]').value;
-        
-        // Simulate form submission
-        if (validateEmail(email)) {
-            showNotification('Thank you for subscribing!', 'success');
-            form.reset();
-        } else {
-            showNotification('Please enter a valid email address.', 'error');
-        }
-    });
-}
-
-// ===================================
-// Contact Form
-// ===================================
-
-function initContactForm() {
-    const form = document.getElementById('contact-form');
-    const formMessage = document.getElementById('form-message');
-    
-    if (!form) return;
-    
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData);
-        
-        // Validate form
-        if (!data.name || !data.email || !data.service || !data.subject || !data.message) {
-            showFormMessage('Please fill in all required fields.', 'error');
+            status.textContent = "Your browser could not save this email.";
             return;
         }
-        
-        if (!validateEmail(data.email)) {
-            showFormMessage('Please enter a valid email address.', 'error');
-            return;
-        }
-        
-        // Simulate form submission
-        setTimeout(() => {
-            showFormMessage('Thank you for your message! We will get back to you within 24 hours.', 'success');
-            form.reset();
-        }, 1000);
-    });
-    
-    function showFormMessage(message, type) {
-        if (formMessage) {
-            formMessage.textContent = message;
-            formMessage.className = `form-message ${type}`;
-            
-            setTimeout(() => {
-                formMessage.className = 'form-message';
-            }, 5000);
-        }
-    }
-}
-
-// ===================================
-// Consultation Form
-// ===================================
-
-function initConsultationForm() {
-    const form = document.getElementById('consultation-form');
-    
-    if (!form) return;
-    
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Simulate form submission
-        showNotification('Your consultation has been scheduled! We will contact you shortly.', 'success');
         form.reset();
     });
-}
-
-// ===================================
-// FAQ Accordion
-// ===================================
-
-function initFAQ() {
-    const faqItems = document.querySelectorAll('.faq-item');
-    
-    faqItems.forEach(item => {
-        const question = item.querySelector('.faq-question');
-        
-        question.addEventListener('click', function() {
-            const wasActive = item.classList.contains('active');
-            
-            // Close all items
-            faqItems.forEach(i => i.classList.remove('active'));
-            
-            // Open clicked item if it wasn't active
-            if (!wasActive) {
-                item.classList.add('active');
-            }
-        });
-    });
-}
-
-// ===================================
-// Scroll Animations
-// ===================================
-
-function initScrollAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px'
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-    
-    // Elements to animate
-    const animatedElements = document.querySelectorAll('.category-card, .collection-item, .feature-item, .product-card, .gallery-item, .service-card');
-    
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
-}
-
-// ===================================
-// Trust Counters Animation
-// ===================================
-
-function initTrustCounters() {
-    const counters = document.querySelectorAll('.trust-number');
-    
-    if (counters.length === 0) return;
-    
-    const animateCounter = (counter) => {
-        const target = parseInt(counter.getAttribute('data-count'));
-        const duration = 2000;
-        const increment = target / (duration / 16);
-        let current = 0;
-        
-        const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-                counter.textContent = target;
-                clearInterval(timer);
-            } else {
-                counter.textContent = Math.floor(current);
-            }
-        }, 16);
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                observer.unobserve(entry.target);
-            }
-        });
-    });
-    
-    counters.forEach(counter => observer.observe(counter));
-}
-
-// ===================================
-// Download Catalog
-// ===================================
-
-const downloadCatalogBtn = document.getElementById('download-catalog');
-if (downloadCatalogBtn) {
-    downloadCatalogBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        showNotification('Catalog download will begin shortly...', 'success');
-        // In a real implementation, this would trigger an actual PDF download
-    });
-}
-
-// ===================================
-// Utility Functions
-// ===================================
-
-function validateEmail(email) {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return re.test(email);
-}
-
-function showNotification(message, type = 'success') {
-    const notification = document.createElement('div');
-    notification.className = `notification ${type}`;
-    notification.textContent = message;
-    notification.style.cssText = `
-        position: fixed;
-        top: 100px;
-        right: 20px;
-        background-color: ${type === 'success' ? '#d4edda' : '#f8d7da'};
-        color: ${type === 'success' ? '#155724' : '#721c24'};
-        padding: 1rem 2rem;
-        border-radius: 4px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        z-index: 10000;
-        animation: slideIn 0.3s ease;
-    `;
-    
-    document.body.appendChild(notification);
-    
-    setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease';
-        setTimeout(() => notification.remove(), 300);
-    }, 3000);
-}
-
-// Add CSS animations
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes slideIn {
-        from {
-            transform: translateX(400px);
-            opacity: 0;
-        }
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
-    
-    @keyframes slideOut {
-        from {
-            transform: translateX(0);
-            opacity: 1;
-        }
-        to {
-            transform: translateX(400px);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(style);
-
-// ===================================
-// Smooth Scroll for Anchor Links
-// ===================================
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
-        if (href === '#') return;
-        
-        const target = document.querySelector(href);
-        if (target) {
-            e.preventDefault();
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
 });
+
+const contactForms = [...document.querySelectorAll("[data-inquiry]")];
+if (contactForms.length) initContactForms(contactForms);
+
+function initContactForms(forms) {
+    const interest = new URLSearchParams(location.search).get("interest");
+    const easternToday = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts();
+    const dateParts = Object.fromEntries(easternToday.map(({ type, value }) => [type, value]));
+
+    forms.forEach(form => {
+        const type = form.dataset.inquiry;
+        const service = form.elements.service;
+        const date = form.elements.date;
+        if (date) date.min = `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+        if ([...service.options].some(option => option.value === interest)) service.value = interest;
+        if (interest === "order" && type === "inquiry") {
+            const bag = readBag();
+            if (bag.length) {
+                form.elements.message.value = "I'd like to confirm availability and delivery for:\n" +
+                    bag.map(item => `- ${item.name} × ${item.quantity} (${usd.format(item.price)} each)`).join("\n") +
+                    "\n\nDelivery ZIP code: ";
+            }
+        }
+
+        const download = form.querySelector(".draft-download");
+        const status = form.querySelector(".form-status");
+        let draftUrl;
+
+        function clearDraft() {
+            if (!draftUrl) return;
+            URL.revokeObjectURL(draftUrl);
+            draftUrl = undefined;
+            download.removeAttribute("href");
+            download.hidden = true;
+            status.textContent = "";
+        }
+
+        form.addEventListener("input", clearDraft);
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            clearDraft();
+            const fields = Object.fromEntries(new FormData(form));
+            const name = fields.name.trim();
+            const message = fields.message?.trim();
+            if (!name || (type === "inquiry" && !message)) {
+                status.textContent = "Enter your name and check that all required fields are filled in.";
+                (!name ? form.elements.name : form.elements.message).focus();
+                return;
+            }
+
+            const lines = [
+                type === "inquiry" ? "Luxe Home Décor inquiry" : "Luxe Home Décor consultation request",
+                "",
+                `Name: ${name}`,
+                `Email: ${fields.email}`,
+                `Topic: ${service.selectedOptions[0].textContent}`,
+            ];
+            if (fields.phone?.trim()) lines.push(`Phone: ${fields.phone.trim()}`);
+            if (date) {
+                const formatted = new Date(`${fields.date}T12:00:00Z`).toLocaleDateString("en-US", {
+                    timeZone: "America/New_York", dateStyle: "long",
+                });
+                lines.push(`Preferred date: ${formatted}`, `Preferred time: ${fields.time}`);
+            }
+            if (message) lines.push("", message);
+            draftUrl = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" }));
+            download.href = draftUrl;
+            download.download = `luxe-${type}-draft.txt`;
+            download.hidden = false;
+            status.textContent = "Your draft is ready to download. This demo saves a copy for you to share.";
+        });
+    });
+}

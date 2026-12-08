@@ -1,507 +1,148 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en-US">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Contact Luxe Home Décor - Get in touch for consultations, inquiries, or visit our showroom. We're here to help transform your space.">
-    <title>Contact Us - Luxe Home Décor</title>
-
-    <!-- Preload Critical CSS -->
-    <link rel="preload" href="css/style.css" as="style">
-    <link rel="preload" href="css/pages.css" as="style">
-    
-    <!-- Fonts with display swap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"></noscript>
-
-    <!-- Font Awesome - Defer -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-
-    <!-- CSS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Get in touch with Luxe Home Décor about products, orders, or an interior design consultation.">
+    <meta name="theme-color" content="#525640">
+    <title>Contact & Design Consultations | Luxe Home Décor</title>
+    <link rel="icon" href="assets/luxe.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/pages.css">
-</head>
-
-<body>
-
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-content">
-                <a href="index.html" class="logo">
-                    <i class="fas fa-home"></i>
-                    <span>Luxe Home</span>
-                </a>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="products.html">Collections</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html" class="active">Contact</a></li>
-                </ul>
-                <div class="nav-right">
-                    <a href="#" class="nav-icon"><i class="fas fa-search"></i></a>
-                    <a href="#" class="nav-icon cart-icon"><i class="fas fa-shopping-bag"></i><span
-                            class="cart-badge">0</span></a>
-                    <button class="menu-toggle" id="menuToggle"
-                        aria-label="Toggle menu"><span></span><span></span><span></span></button>
-                </div>
-            </div>
-        </div>
-    </nav>
-    <div class="mobile-nav" id="mobileNav">
-        <ul class="mobile-nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="products.html">Collections</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </div>
-    <div class="menu-overlay" id="menuOverlay"></div>
-
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="page-header-bg">
-            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80" alt="Contact Us">
-            <div class="page-header-overlay"></div>
-        </div>
-        <div class="page-header-content">
-            <h1>Contact Us</h1>
-            <div class="breadcrumb">
-                <a href="index.html">Home</a>
-                <span>/</span>
-                <span>Contact</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Info Section -->
-    <section class="contact-info-section section">
-        <div class="container">
-            <div class="contact-info-grid">
-                <div class="contact-info-card">
-                    <div class="contact-info-icon">
-                        <i class="fas fa-map-marker-alt"></i>
-                    </div>
-                    <h3>Visit Our Showroom</h3>
-                    <p>123 Design Street<br>New York, NY 10001<br>United States</p>
-                </div>
-
-                <div class="contact-info-card">
-                    <div class="contact-info-icon">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <h3>Call Us</h3>
-                    <p>Phone: +1 (555) 123-4567<br>Toll-Free: 1-800-LUXE-HOME<br>Fax: +1 (555) 123-4568</p>
-                </div>
-
-                <div class="contact-info-card">
-                    <div class="contact-info-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <h3>Email Us</h3>
-                    <p>General: info@luxehome.com<br>Sales: sales@luxehome.com<br>Support: support@luxehome.com</p>
-                </div>
-
-                <div class="contact-info-card">
-                    <div class="contact-info-icon">
-                        <i class="fas fa-clock"></i>
-                    </div>
-                    <h3>Business Hours</h3>
-                    <p>Monday - Friday: 9AM - 6PM<br>Saturday: 10AM - 5PM<br>Sunday: Closed</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Form & Map Section -->
-    <section class="contact-form-section section section-alt">
-        <div class="container">
-            <div class="contact-wrapper">
-                <!-- Contact Form -->
-                <div class="contact-form-container" id="consultation">
-                    <div class="section-header">
-                        <span class="section-subtitle">Get In Touch</span>
-                        <h2 class="section-title">Send Us A Message</h2>
-                        <p class="section-description">Fill out the form below and we'll get back to you within 24 hours
-                        </p>
-                    </div>
-
-                    <form class="contact-form" id="contact-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Full Name *</label>
-                                <input type="text" id="name" name="name" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="email">Email Address *</label>
-                                <input type="email" id="email" name="email" required>
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" name="phone">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="service">Service Interest *</label>
-                                <select id="service" name="service" required>
-                                    <option value="">Select a service</option>
-                                    <option value="interior-styling">Interior Styling</option>
-                                    <option value="custom-furniture">Custom Furniture Design</option>
-                                    <option value="space-planning">Space Planning</option>
-                                    <option value="installation">Installation Support</option>
-                                    <option value="consultation">Free Consultation</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="subject">Subject *</label>
-                            <input type="text" id="subject" name="subject" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Your Message *</label>
-                            <textarea id="message" name="message" rows="6" required></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="newsletter" id="newsletter">
-                                <span>Subscribe to our newsletter for design tips and exclusive offers</span>
-                            </label>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-block">
-                            <span>Send Message</span>
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-
-                        <div class="form-message" id="form-message"></div>
-                    </form>
-                </div>
-
-                <!-- Map -->
-                <div class="contact-map-container">
-                    <div class="map-wrapper">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1234567890123!5m2!1sen!2s"
-                            width="100%" height="100%" allowfullscreen="" loading="lazy"
-                            title="Luxe Home Décor Showroom Location Map">
-                        </iframe>
-                    </div>
-
-                    <div class="map-info">
-                        <h3>Find Us Here</h3>
-                        <p>Visit our beautiful showroom to experience our collections in person. Our design experts are
-                            ready to assist you.</p>
-                        <a href="https://maps.google.com/?q=123+Design+Street,+New+York,+NY+10001" target="_blank"
-                            rel="noopener" class="btn btn-secondary">
-                            <i class="fas fa-directions"></i>
-                            Get Directions
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Free Consultation CTA -->
-    <section class="consultation-cta section">
-        <div class="container">
-            <div class="consultation-content">
-                <div class="consultation-text">
-                    <i class="fas fa-gift"></i>
-                    <h2>Book Your Free Consultation</h2>
-                    <p>Let our design experts help you visualize your dream space. Schedule a complimentary 30-minute
-                        consultation today!</p>
-                    <ul class="consultation-benefits">
-                        <li><i class="fas fa-check"></i> Personalized design recommendations</li>
-                        <li><i class="fas fa-check"></i> Space planning guidance</li>
-                        <li><i class="fas fa-check"></i> Product and style suggestions</li>
-                        <li><i class="fas fa-check"></i> No obligation required</li>
-                    </ul>
-                </div>
-                <div class="consultation-form">
-                    <h3>Schedule Your Session</h3>
-                    <form id="consultation-form">
-                        <div class="form-group">
-                            <input type="text" placeholder="Your Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Email Address" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="tel" placeholder="Phone Number" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="consultation-date">Preferred Date *</label>
-                            <input type="date" id="consultation-date" name="consultation-date" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="consultation-time">Preferred Time *</label>
-                            <select id="consultation-time" name="consultation-time" required>
-                                <option value="">Preferred Time</option>
-                                <option value="morning">Morning (9AM - 12PM)</option>
-                                <option value="afternoon">Afternoon (12PM - 3PM)</option>
-                                <option value="evening">Evening (3PM - 6PM)</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-block">Book Free Consultation</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social Media & Connect -->
-    <section class="social-connect section section-alt">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">Stay Connected</span>
-                <h2 class="section-title">Follow Our Journey</h2>
-                <p class="section-description">Get daily design inspiration and behind-the-scenes looks at our latest
-                    projects</p>
-            </div>
-
-            <div class="social-grid">
-                <a href="#" class="social-card facebook">
-                    <div class="social-icon">
-                        <i class="fab fa-facebook-f"></i>
-                    </div>
-                    <h3>Facebook</h3>
-                    <p>15K Followers</p>
-                    <span class="social-link">Follow Us</span>
-                </a>
-
-                <a href="#" class="social-card instagram">
-                    <div class="social-icon">
-                        <i class="fab fa-instagram"></i>
-                    </div>
-                    <h3>Instagram</h3>
-                    <p>28K Followers</p>
-                    <span class="social-link">Follow Us</span>
-                </a>
-
-                <a href="#" class="social-card pinterest">
-                    <div class="social-icon">
-                        <i class="fab fa-pinterest-p"></i>
-                    </div>
-                    <h3>Pinterest</h3>
-                    <p>12K Followers</p>
-                    <span class="social-link">Follow Us</span>
-                </a>
-
-                <a href="#" class="social-card twitter">
-                    <div class="social-icon">
-                        <i class="fab fa-twitter"></i>
-                    </div>
-                    <h3>Twitter</h3>
-                    <p>8K Followers</p>
-                    <span class="social-link">Follow Us</span>
-                </a>
-            </div>
-
-            <div class="whatsapp-cta">
-                <i class="fab fa-whatsapp"></i>
-                <div class="whatsapp-text">
-                    <h3>Chat With Us on WhatsApp</h3>
-                    <p>Get instant responses to your questions</p>
-                </div>
-                <a href="https://wa.me/15551234567" target="_blank" rel="noopener" class="btn btn-primary">
-                    <i class="fab fa-whatsapp"></i> Start Chat
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="faq-section section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">FAQs</span>
-                <h2 class="section-title">Frequently Asked Questions</h2>
-            </div>
-
-            <div class="faq-grid">
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>How do I schedule a consultation?</span>
-                        <i class="fas fa-plus"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>You can schedule a consultation by filling out the form above, calling us at +1 (555)
-                            123-4567, or messaging us on WhatsApp. Our team will reach out within 24 hours to confirm
-                            your appointment.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>What areas do you serve?</span>
-                        <i class="fas fa-plus"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>We primarily serve the New York metropolitan area, but we also work with clients nationwide.
-                            For custom furniture and décor purchases, we offer shipping across the United States and
-                            internationally.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>Do you offer virtual design services?</span>
-                        <i class="fas fa-plus"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Yes! We offer comprehensive virtual design consultations via video call. You'll receive the
-                            same personalized service, including mood boards, 3D renderings, and product
-                            recommendations.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>What is your return policy?</span>
-                        <i class="fas fa-plus"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>We offer a 30-day return policy for most items. Custom-made furniture and special orders are
-                            non-returnable. Please contact our customer service team for specific product return
-                            information.</p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>How long does custom furniture take?</span>
-                        <i class="fas fa-plus"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Custom furniture typically takes 8-12 weeks from design approval to delivery, depending on
-                            the complexity and materials. We'll provide a detailed timeline during your consultation.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span>Do you offer installation services?</span>
-                        <i class="fas fa-plus"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Absolutely! We provide professional installation services for all our products, including
-                            furniture assembly, art hanging, and lighting fixture setup. Installation is included with
-                            most service packages.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="footer-logo">
-                        <i class="fas fa-home"></i>
-                        <span>Luxe Home</span>
-                    </div>
-                    <p>Transform your space with our curated collection of premium home décor and expert interior design
-                        services.</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="products.html">Collections</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Services</h3>
-                    <ul>
-                        <li><a href="services.html#interior-styling">Interior Styling</a></li>
-                        <li><a href="services.html#custom-furniture">Custom Furniture</a></li>
-                        <li><a href="services.html#space-planning">Space Planning</a></li>
-                        <li><a href="services.html#installation">Installation Support</a></li>
-                        <li><a href="contact.html#consultation">Free Consultation</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Contact Info</h3>
-                    <ul class="contact-info">
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>123 Design Street, NY 10001</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone"></i>
-                            <span>+1 (555) 123-4567</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <span>info@luxehome.com</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-clock"></i>
-                            <span>Mon - Sat: 9AM - 6PM</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Luxe Home Décor. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                    <a href="#">Sitemap</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/15551234567" class="whatsapp-float" target="_blank" rel="noopener"
-        aria-label="Chat on WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <!-- Back to Top -->
-    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- JavaScript -->
     <script src="js/main.js" defer></script>
-</body>
+    <script src="js/planner.js" defer></script>
+</head>
+<body class="page-contact">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announcement"><a href="services.html">Make room for better living <span aria-hidden="true">↗</span> Explore design services</a></div>
+<header class="site-header" id="top">
+    <div class="shell header-inner">
+        <a class="logo" href="index.html" aria-label="Luxe Home Décor home">LUXE<span>HOME DÉCOR</span></a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="services.html">Design Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html" aria-current="page">Contact</a></nav>
+        <div class="header-actions">
+            <a class="icon-button" href="products.html#catalog-search" aria-label="Search the shop"><span class="icon icon-search" aria-hidden="true"></span></a>
+            <a class="icon-button bag-link" href="products.html?view=bag#catalog" aria-label="View shopping bag"><span class="icon icon-bag" aria-hidden="true"></span><span class="bag-count" aria-hidden="true">0</span></a>
+            <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span class="icon icon-menu" aria-hidden="true"></span></button>
+        </div>
+    </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-intro shell"><p class="eyebrow">Contact Luxe</p><h1>Let’s talk interiors.</h1><p class="lead">Have a question about a piece or want help pulling a room together? Tell us what you have in mind.</p></section>
+<section class="shell contact-layout" aria-label="Contact options">
+    <div class="contact-forms">
+        <section class="form-panel" id="inquiry">
+            <h2>Send an inquiry.</h2>
+            <p>Create a downloadable draft about a product, an order, or your design project.</p>
+            <form data-inquiry="inquiry">
+                <div class="form-grid">
+                    <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+                    <label>Email address <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+                    <label>Phone <small>(optional)</small><input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="(212) 555-0100"></label>
+                    <label>What can we help with? <select name="service" required><option value="">Select an option</option><option value="order">Product or order inquiry</option><option value="interior-styling">Interior Styling</option><option value="custom-furniture">Custom Furniture</option><option value="space-planning">Space Planning</option><option value="installation">Installation Support</option><option value="other">Something else</option></select></label>
+                </div>
+                <label>Tell us more <textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+                <button type="submit" class="button">Prepare inquiry <span aria-hidden="true">↗</span></button>
+                <p class="form-status" role="status"></p>
+                <a class="text-link draft-download" hidden>Download inquiry draft ↓</a>
+            </form>
+        </section>
+        <section class="form-panel" id="consultation">
+            <h2>Request a consultation.</h2>
+            <p>Choose a preferred date and time in Eastern Time to prepare a downloadable consultation request.</p>
+            <form data-inquiry="consultation">
+                <div class="form-grid">
+                    <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+                    <label>Email address <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+                    <label>Preferred date <input type="date" name="date" required></label>
+                    <label>Preferred time <select name="time" required><option value="">Select a time</option><option>9:00 AM–noon ET</option><option>Noon–3:00 PM ET</option><option>3:00–6:00 PM ET</option></select></label>
+                </div>
+                <label>Design service <select name="service" required><option value="">Select a service</option><option value="interior-styling">Interior Styling</option><option value="custom-furniture">Custom Furniture</option><option value="space-planning">Space Planning</option><option value="installation">Installation Support</option><option value="other">Help me choose</option></select></label>
+                <label>Project notes <small>(optional)</small><textarea name="message" rows="4" maxlength="3000" placeholder="Tell us about the room, your style, or what you’d like help with."></textarea></label>
+                <button type="submit" class="button">Prepare consultation request <span aria-hidden="true">↗</span></button>
+                <p class="form-status" role="status"></p>
+                <a class="text-link draft-download" hidden>Download consultation draft ↓</a>
+            </form>
+        </section>
+    </div>
+    <aside class="contact-aside">
+        <div class="media"><img src="assets/photo-1615529182904-14819c35db37.webp" alt="A furnished room from the Luxe inspiration collection" fetchpriority="high"></div>
+        <div class="aside-copy"><p class="eyebrow">Luxe Design Studio</p><h2>Start with one room.</h2><p>Tell us what needs to work better, whether it’s seating in a small living room, storage in a busy entryway, or lighting at your desk.</p><a class="text-link" href="services.html#design-guide">See how it works <span aria-hidden="true">↗</span></a></div>
+    </aside>
+</section>
+<section class="section shell contact-resources" aria-labelledby="contact-resources-heading">
+    <div class="section-heading"><h2 id="contact-resources-heading">A few useful starting points.</h2></div>
+    <div class="cards three-up note-grid">
+        <article class="note-card"><h3>Preparing for a consultation?</h3><p>Gather photos from two corners of the room and note the dimensions in inches. Bring a rough budget and any pieces you want to keep.</p><a class="text-link" href="#consultation">Open the consultation form <span aria-hidden="true">↑</span></a></article>
+        <article class="note-card"><h3>Have a question about a piece?</h3><p>Include its name, the quantity you need, and your delivery ZIP code so the studio has the details in one place.</p><a class="text-link" href="#inquiry">Open the inquiry form <span aria-hidden="true">↑</span></a></article>
+        <article class="note-card"><h3>Still gathering ideas?</h3><p>Browse rooms by type and note which combinations of finishes, furniture, and lighting you’d like to try.</p><a class="text-link" href="gallery.html">Explore the room gallery <span aria-hidden="true">↗</span></a></article>
+    </div>
+</section>
+<section class="section studio-band" id="faq">
+    <div class="shell faq-layout"><div><p class="eyebrow">Frequently asked questions</p><h2>Good to know.</h2></div>
+    <div class="faq">
+        <details><summary>How do I start a design project?</summary><p>Tell us a little about your room and request an introductory consultation above.</p></details>
+        <details><summary>Can I request a virtual consultation?</summary><p>Yes. Choose your design service and include your location and preferred time in your inquiry.</p></details>
+        <details><summary>Can you work around furniture I already own?</summary><p>Yes. Include photos and measurements of the pieces you’d like to keep. That helps us plan around them.</p></details>
+        <details><summary>How do I get shipping or availability details?</summary><p>Add the pieces to your bag and prepare an order inquiry. Include your ZIP code so the studio can review delivery options.</p></details>
+    </div></div>
+</section>
 
+</main>
+<footer class="site-footer">
+    <div class="shell">
+        <div class="footer-signup">
+            <div>
+                <h2>Get design ideas in your inbox.</h2>
+                <p>Styling ideas for everyday rooms and updates from the Luxe collection.</p>
+            </div>
+            <form class="newsletter">
+                <label class="visually-hidden" for="newsletter-email">Email address</label>
+                <div class="newsletter-row">
+                    <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="Your email address" required>
+                    <button type="submit">Join the list <span aria-hidden="true">↗</span></button>
+                </div>
+                <p class="form-status" role="status"></p>
+            </form>
+        </div>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html" aria-label="Luxe Home Décor home">LUXE<span>HOME DÉCOR</span></a>
+                <p>Furniture, lighting, and design guidance for the way you live.</p>
+            </div>
+            <nav aria-label="Shop categories">
+                <h2>Shop</h2>
+                <a href="products.html?category=furniture#catalog">Furniture</a>
+                <a href="products.html?category=lighting#catalog">Lighting</a>
+                <a href="products.html?category=wall-art#catalog">Wall art</a>
+                <a href="products.html?category=curtains#catalog">Window treatments</a>
+                <a href="products.html?category=accessories#catalog">Décor &amp; accessories</a>
+            </nav>
+            <nav aria-label="Design studio">
+                <h2>Design Studio</h2>
+                <a href="services.html">Design services</a>
+                <a href="gallery.html">Room inspiration</a>
+                <a href="about.html">Our story</a>
+                <a href="services.html#style-finder">Style Finder</a>
+                <a href="contact.html#consultation">Request a consultation</a>
+            </nav>
+            <nav aria-label="Customer support">
+                <h2>Customer Care</h2>
+                <a href="contact.html#inquiry">Product &amp; order inquiries</a>
+                <a href="contact.html#faq">Frequently asked questions</a>
+                <a href="assets/luxe-design-guide.pdf" download>Download the design guide <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© Luxe Home Décor</span>
+            <span>United States · USD $</span>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
+</body>
 </html>

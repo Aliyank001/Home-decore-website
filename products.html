@@ -1,869 +1,308 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en-US">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Browse our curated collections of premium furniture, wall art, lighting, and home accessories. Shop luxury home décor online.">
-    <title>Collections - Luxe Home Décor</title>
-
-    <!-- Preload Critical CSS -->
-    <link rel="preload" href="css/style.css" as="style">
-    <link rel="preload" href="css/pages.css" as="style">
-    
-    <!-- Fonts with display swap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"></noscript>
-
-    <!-- Font Awesome - Defer -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-
-    <!-- CSS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse furniture, wall art, lighting, window treatments, and accessories. All prices are in US dollars.">
+    <meta name="theme-color" content="#525640">
+    <title>Shop Furniture & Home Décor | Luxe Home Décor</title>
+    <link rel="icon" href="assets/luxe.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/pages.css">
-</head>
-
-<body>
-
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container">
-            <div class="nav-content">
-                <a href="index.html" class="logo">
-                    <i class="fas fa-home"></i>
-                    <span>Luxe Home</span>
-                </a>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="products.html" class="active">Collections</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-                <div class="nav-right">
-                    <a href="#" class="nav-icon"><i class="fas fa-search"></i></a>
-                    <a href="#" class="nav-icon cart-icon"><i class="fas fa-shopping-bag"></i><span
-                            class="cart-badge">0</span></a>
-                    <button class="menu-toggle" id="menuToggle"
-                        aria-label="Toggle menu"><span></span><span></span><span></span></button>
-                </div>
-            </div>
-        </div>
-    </nav>
-    <div class="mobile-nav" id="mobileNav">
-        <ul class="mobile-nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="products.html">Collections</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </div>
-    <div class="menu-overlay" id="menuOverlay"></div>
-
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="page-header-bg">
-            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1920&q=80" alt="Collections">
-            <div class="page-header-overlay"></div>
-        </div>
-        <div class="page-header-content">
-            <h1>Our Collections</h1>
-            <div class="breadcrumb">
-                <a href="index.html">Home</a>
-                <span>/</span>
-                <span>Collections</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Filter & Products Section -->
-    <section class="products-section section">
-        <div class="container">
-            <!-- Filters -->
-            <div class="filters-wrapper">
-                <div class="filter-group">
-                    <h3>Category</h3>
-                    <div class="filter-buttons" id="category-filter">
-                        <button class="filter-btn active" data-category="all">All Products</button>
-                        <button class="filter-btn" data-category="furniture">Furniture</button>
-                        <button class="filter-btn" data-category="wall-art">Wall Art</button>
-                        <button class="filter-btn" data-category="lighting">Lighting</button>
-                        <button class="filter-btn" data-category="curtains">Curtains</button>
-                        <button class="filter-btn" data-category="accessories">Accessories</button>
-                    </div>
-                </div>
-
-                <div class=\"filter-actions\">
-                    <span id=\"product-count\">Showing <strong>18</strong> products</span>
-                    <select id=\"sort-filter\" title=\"Sort products\" aria-label=\"Sort products\">
-                        <option value=\"featured\">Featured</option>
-                        <option value=\"price-low\">Price: Low to High</option>
-                        <option value=\"price-high\">Price: High to Low</option>
-                        <option value=\"newest\">Newest</option>
-                        <option value=\"name\">Name: A-Z</option>
-                    </select>
-                </div>
-            </div>
-
-            <!-- Products Grid -->
-            <div class="products-grid" id="products-grid">
-                <!-- Product 1 -->
-                <div class="product-card" data-category="furniture" data-color="beige">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80"
-                            alt="Velvet Sofa">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="1"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <span class="product-badge new">New</span>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Furniture</span>
-                        <h3 class="product-title">Luxe Velvet Sofa</h3>
-                        <p class="product-description">Premium 3-seater sofa with soft velvet upholstery</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(48)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$1,299</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 2 -->
-                <div class="product-card" data-category="wall-art" data-color="white">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&q=80"
-                            alt="Abstract Canvas">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="2"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Wall Art</span>
-                        <h3 class="product-title">Abstract Canvas Print</h3>
-                        <p class="product-description">Hand-stretched canvas with modern abstract design</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(32)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$349</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 3 -->
-                <div class="product-card" data-category="lighting" data-color="black">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=600&q=80"
-                            alt="Crystal Chandelier">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="3"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <span class="product-badge sale">Sale</span>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Lighting</span>
-                        <h3 class="product-title">Crystal Chandelier</h3>
-                        <p class="product-description">Elegant 8-light chandelier with crystal accents</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="far fa-star"></i>
-                            <span>(21)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$899 <del>$1,099</del></span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 4 -->
-                <div class="product-card" data-category="curtains" data-color="beige">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80"
-                            alt="Linen Curtains">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="4"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Curtains</span>
-                        <h3 class="product-title">Natural Linen Drapes</h3>
-                        <p class="product-description">100% linen curtains with blackout lining</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(56)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$199</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 5 -->
-                <div class="product-card" data-category="furniture" data-color="white">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600&q=80"
-                            alt="Dining Table">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="5"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Furniture</span>
-                        <h3 class="product-title">Marble Dining Table</h3>
-                        <p class="product-description">Stunning 6-seater table with marble top</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(39)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$1,599</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 6 -->
-                <div class="product-card" data-category="accessories" data-color="gray">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600&q=80"
-                            alt="Ceramic Vase">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="6"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <span class="product-badge new">New</span>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Accessories</span>
-                        <h3 class="product-title">Artisan Ceramic Vase</h3>
-                        <p class="product-description">Handcrafted ceramic vase with unique glaze</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(28)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$129</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 7 -->
-                <div class="product-card" data-category="lighting" data-color="beige">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80"
-                            alt="Table Lamp">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="7"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Lighting</span>
-                        <h3 class="product-title">Contemporary Table Lamp</h3>
-                        <p class="product-description">Modern design with adjustable brightness</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(44)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$249</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 8 -->
-                <div class="product-card" data-category="wall-art" data-color="black">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=600&q=80"
-                            alt="Metal Wall Sculpture">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="8"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Wall Art</span>
-                        <h3 class="product-title">Metal Wall Sculpture</h3>
-                        <p class="product-description">3D geometric design in matte black finish</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="far fa-star"></i>
-                            <span>(19)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$449</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 9 -->
-                <div class="product-card" data-category="furniture" data-color="gray">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&q=80"
-                            alt="Accent Chair">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="9"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <span class="product-badge sale">Sale</span>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Furniture</span>
-                        <h3 class="product-title">Mid-Century Accent Chair</h3>
-                        <p class="product-description">Iconic design with premium fabric</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(67)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$549 <del>$699</del></span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 10 -->
-                <div class="product-card" data-category="accessories" data-color="beige">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1603112725571-0de77f61c448?w=600&q=80"
-                            alt="Throw Pillows">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="10"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Accessories</span>
-                        <h3 class="product-title">Luxury Throw Pillows Set</h3>
-                        <p class="product-description">Set of 4 premium cushions with inserts</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(91)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$179</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 11 -->
-                <div class="product-card" data-category="curtains" data-color="blue">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1594026112284-02bb6f3e7e0e?w=600&q=80"
-                            alt="Velvet Curtains">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="11"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Curtains</span>
-                        <h3 class="product-title">Royal Velvet Drapes</h3>
-                        <p class="product-description">Rich velvet fabric with thermal insulation</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(35)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$269</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 12 -->
-                <div class="product-card" data-category="lighting" data-color="white">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=600&q=80"
-                            alt="Floor Lamp">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="12"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <span class="product-badge new">New</span>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Lighting</span>
-                        <h3 class="product-title">Arc Floor Lamp</h3>
-                        <p class="product-description">Adjustable arc design with marble base</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(42)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$399</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 13 -->
-                <div class="product-card" data-category="wall-art" data-color="beige">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1582045478913-e93d3c556d52?w=600&q=80"
-                            alt="Framed Print">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="13"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Wall Art</span>
-                        <h3 class="product-title">Botanical Print Set</h3>
-                        <p class="product-description">Set of 3 framed botanical illustrations</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(54)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$279</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 14 -->
-                <div class="product-card" data-category="furniture" data-color="black">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1550581190-9c1c48d21d6c?w=600&q=80"
-                            alt="Coffee Table">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="14"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Furniture</span>
-                        <h3 class="product-title">Glass Coffee Table</h3>
-                        <p class="product-description">Tempered glass top with metal frame</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="far fa-star"></i>
-                            <span>(26)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$649</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 15 -->
-                <div class="product-card" data-category="accessories" data-color="white">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?w=600&q=80"
-                            alt="Decorative Tray">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="15"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Accessories</span>
-                        <h3 class="product-title">Marble Serving Tray</h3>
-                        <p class="product-description">Elegant white marble with brass handles</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(38)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$89</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 16 -->
-                <div class="product-card" data-category="curtains" data-color="gray">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600&q=80"
-                            alt="Sheer Curtains">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="16"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Curtains</span>
-                        <h3 class="product-title">Sheer Voile Panels</h3>
-                        <p class="product-description">Light-filtering panels for elegant ambiance</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(73)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$149</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 17 -->
-                <div class="product-card" data-category="lighting" data-color="beige">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=600&q=80"
-                            alt="Pendant Light">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="17"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                        <span class="product-badge sale">Sale</span>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Lighting</span>
-                        <h3 class="product-title">Woven Pendant Light</h3>
-                        <p class="product-description">Natural rattan shade with LED bulb included</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(60)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$189 <del>$249</del></span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 18 -->
-                <div class="product-card" data-category="accessories" data-color="black">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600&q=80" alt="Mirror">
-                        <div class="product-overlay">
-                            <button type="button" class="product-btn quick-view" data-product="18"
-                                aria-label="Quick view">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button type="button" class="product-btn add-to-wishlist" aria-label="Add to wishlist">
-                                <i class="far fa-heart"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">Accessories</span>
-                        <h3 class="product-title">Round Wall Mirror</h3>
-                        <p class="product-description">Large decorative mirror with metal frame</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(85)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$329</span>
-                            <button class="btn-add-cart">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Load More Button -->
-            <div class="load-more-wrapper">
-                <button class="btn btn-secondary" id="load-more">Load More Products</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Quick View Modal -->
-    <div class="modal" id="quick-view-modal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-body">
-                <div class="modal-image">
-                    <img src="" alt="" id="modal-product-image">
-                </div>
-                <div class="modal-info">
-                    <span class="modal-category" id="modal-category"></span>
-                    <h2 id="modal-title"></h2>
-                    <div class="modal-rating" id="modal-rating"></div>
-                    <p class="modal-price" id="modal-price"></p>
-                    <p class="modal-description" id="modal-description"></p>
-                    <div class="modal-actions">
-                        <div class="quantity-selector">
-                            <button class="qty-btn minus">-</button>
-                            <input type="number" value="1" min="1" id="modal-quantity" aria-label="Product quantity">
-                            <button class="qty-btn plus">+</button>
-                        </div>
-                        <button class="btn btn-primary btn-block">Add to Cart</button>
-                    </div>
-                    <div class="modal-meta">
-                        <p><strong>SKU:</strong> <span id="modal-sku">LH-001</span></p>
-                        <p><strong>Category:</strong> <span id="modal-cat-link"></span></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <div class="footer-logo">
-                        <i class="fas fa-home"></i>
-                        <span>Luxe Home</span>
-                    </div>
-                    <p>Transform your space with our curated collection of premium home décor and expert interior design
-                        services.</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="products.html">Collections</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="gallery.html">Gallery</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Services</h3>
-                    <ul>
-                        <li><a href="services.html#interior-styling">Interior Styling</a></li>
-                        <li><a href="services.html#custom-furniture">Custom Furniture</a></li>
-                        <li><a href="services.html#space-planning">Space Planning</a></li>
-                        <li><a href="services.html#installation">Installation Support</a></li>
-                        <li><a href="contact.html#consultation">Free Consultation</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>Contact Info</h3>
-                    <ul class="contact-info">
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>123 Design Street, NY 10001</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone"></i>
-                            <span>+1 (555) 123-4567</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <span>info@luxehome.com</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-clock"></i>
-                            <span>Mon - Sat: 9AM - 6PM</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Luxe Home Décor. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
-                    <a href="#">Sitemap</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/15551234567" class="whatsapp-float" target="_blank" rel="noopener"
-        aria-label="Chat on WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
-
-    <!-- Back to Top -->
-    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- JavaScript -->
     <script src="js/main.js" defer></script>
     <script src="js/products.js" defer></script>
-</body>
+</head>
+<body class="page-products">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announcement"><a href="services.html">Make room for better living <span aria-hidden="true">↗</span> Explore design services</a></div>
+<header class="site-header" id="top">
+    <div class="shell header-inner">
+        <a class="logo" href="index.html" aria-label="Luxe Home Décor home">LUXE<span>HOME DÉCOR</span></a>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a>
+                <a href="products.html" aria-current="page">Shop</a>
+                <a href="services.html">Design Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact</a></nav>
+        <div class="header-actions">
+            <a class="icon-button" href="products.html#catalog-search" aria-label="Search the shop"><span class="icon icon-search" aria-hidden="true"></span></a>
+            <a class="icon-button bag-link" href="products.html?view=bag#catalog" aria-label="View shopping bag"><span class="icon icon-bag" aria-hidden="true"></span><span class="bag-count" aria-hidden="true">0</span></a>
+            <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation"><span class="icon icon-menu" aria-hidden="true"></span></button>
+        </div>
+    </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-intro shell"><p class="eyebrow">The Luxe collection</p><h1>Find your finishing touch.</h1><p class="lead">From the piece that anchors the room to the details that pull it together. All prices in USD.</p></section>
+<section class="shell catalog" id="catalog" aria-label="Product catalog">
+    <div class="filter-bar" aria-label="Product categories"><button type="button" data-category-filter="all" aria-pressed="true">All pieces</button><button type="button" data-category-filter="furniture" aria-pressed="false">Furniture</button><button type="button" data-category-filter="wall-art" aria-pressed="false">Wall Art</button><button type="button" data-category-filter="lighting" aria-pressed="false">Lighting</button><button type="button" data-category-filter="curtains" aria-pressed="false">Window Treatments</button><button type="button" data-category-filter="accessories" aria-pressed="false">Décor & Accessories</button></div>
+    <div class="catalog-toolbar">
+        <label class="toolbar-search"><span>Search</span><input type="search" id="catalog-search" placeholder="Try sofa or linen"></label>
+        <label><span>Color</span><select id="color-filter"><option value="">All colors</option><option>Beige</option><option>Black</option><option>Blue</option><option>Gray</option><option>White</option></select></label>
+        <label><span>Sort by</span><select id="sort-filter"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+        <button class="text-link saved-filter" type="button" aria-pressed="false" id="saved-filter"><span class="icon icon-heart" aria-hidden="true"></span> Saved <span id="saved-count">0</span></button>
+    </div>
+    <p class="results-count" id="product-count" role="status">18 pieces</p>
+    <div class="cards three-up product-grid" id="products-grid"><article class="product-card" id="luxe-velvet-sofa" data-product="luxe-velvet-sofa" data-category="furniture" data-color="beige" data-price="1299">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Luxe Velvet Sofa"><img src="assets/luxe-velvet-sofa.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Luxe Velvet Sofa" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Furniture</p>
+    <div class="product-line"><h2>Luxe Velvet Sofa</h2><span class="product-price">$1,299</span></div>
+    <p class="product-description">Premium 3-seater sofa with soft velvet upholstery</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="abstract-canvas-print" data-product="abstract-canvas-print" data-category="wall-art" data-color="white" data-price="349">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Abstract Canvas Print"><img src="assets/abstract-canvas-print.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Abstract Canvas Print" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Wall Art</p>
+    <div class="product-line"><h2>Abstract Canvas Print</h2><span class="product-price">$349</span></div>
+    <p class="product-description">Hand-stretched canvas with modern abstract design</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="crystal-chandelier" data-product="crystal-chandelier" data-category="lighting" data-color="black" data-price="899">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Crystal Chandelier"><img src="assets/crystal-chandelier.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Crystal Chandelier" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Lighting</p>
+    <div class="product-line"><h2>Crystal Chandelier</h2><span class="product-price">$899 <del>$1,099</del></span></div>
+    <p class="product-description">Elegant 8-light chandelier with crystal accents</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="natural-linen-drapes" data-product="natural-linen-drapes" data-category="curtains" data-color="beige" data-price="199">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Natural Linen Drapes"><img src="assets/natural-linen-drapes.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Natural Linen Drapes" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Window Treatments</p>
+    <div class="product-line"><h2>Natural Linen Drapes</h2><span class="product-price">$199</span></div>
+    <p class="product-description">100% linen curtains with blackout lining</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="marble-dining-table" data-product="marble-dining-table" data-category="furniture" data-color="white" data-price="1599">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Marble Dining Table"><img src="assets/marble-dining-table.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Marble Dining Table" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Furniture</p>
+    <div class="product-line"><h2>Marble Dining Table</h2><span class="product-price">$1,599</span></div>
+    <p class="product-description">Stunning 6-seater table with marble top</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="artisan-ceramic-vase" data-product="artisan-ceramic-vase" data-category="accessories" data-color="gray" data-price="129">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Artisan Ceramic Vase"><img src="assets/artisan-ceramic-vase.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Artisan Ceramic Vase" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Décor & Accessories</p>
+    <div class="product-line"><h2>Artisan Ceramic Vase</h2><span class="product-price">$129</span></div>
+    <p class="product-description">Handcrafted ceramic vase with unique glaze</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="contemporary-table-lamp" data-product="contemporary-table-lamp" data-category="lighting" data-color="beige" data-price="249">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Contemporary Table Lamp"><img src="assets/contemporary-table-lamp.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Contemporary Table Lamp" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Lighting</p>
+    <div class="product-line"><h2>Contemporary Table Lamp</h2><span class="product-price">$249</span></div>
+    <p class="product-description">Modern design with adjustable brightness</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="metal-wall-sculpture" data-product="metal-wall-sculpture" data-category="wall-art" data-color="black" data-price="449">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Metal Wall Sculpture"><img src="assets/metal-wall-sculpture.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Metal Wall Sculpture" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Wall Art</p>
+    <div class="product-line"><h2>Metal Wall Sculpture</h2><span class="product-price">$449</span></div>
+    <p class="product-description">3D geometric design in matte black finish</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="mid-century-accent-chair" data-product="mid-century-accent-chair" data-category="furniture" data-color="gray" data-price="549">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Mid-Century Accent Chair"><img src="assets/mid-century-accent-chair.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Mid-Century Accent Chair" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Furniture</p>
+    <div class="product-line"><h2>Mid-Century Accent Chair</h2><span class="product-price">$549 <del>$699</del></span></div>
+    <p class="product-description">Iconic design with premium fabric</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="luxury-throw-pillows-set" data-product="luxury-throw-pillows-set" data-category="accessories" data-color="beige" data-price="179">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Luxury Throw Pillows Set"><img src="assets/luxury-throw-pillows-set.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Luxury Throw Pillows Set" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Décor & Accessories</p>
+    <div class="product-line"><h2>Luxury Throw Pillows Set</h2><span class="product-price">$179</span></div>
+    <p class="product-description">Set of 4 premium cushions with inserts</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="royal-velvet-drapes" data-product="royal-velvet-drapes" data-category="curtains" data-color="blue" data-price="269">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Royal Velvet Drapes"><img src="assets/royal-velvet-drapes.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Royal Velvet Drapes" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Window Treatments</p>
+    <div class="product-line"><h2>Royal Velvet Drapes</h2><span class="product-price">$269</span></div>
+    <p class="product-description">Rich velvet fabric with thermal insulation</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="arc-floor-lamp" data-product="arc-floor-lamp" data-category="lighting" data-color="white" data-price="399">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Arc Floor Lamp"><img src="assets/arc-floor-lamp.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Arc Floor Lamp" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Lighting</p>
+    <div class="product-line"><h2>Arc Floor Lamp</h2><span class="product-price">$399</span></div>
+    <p class="product-description">Adjustable arc design with marble base</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="botanical-print-set" data-product="botanical-print-set" data-category="wall-art" data-color="beige" data-price="279">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Botanical Print Set"><img src="assets/botanical-print-set.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Botanical Print Set" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Wall Art</p>
+    <div class="product-line"><h2>Botanical Print Set</h2><span class="product-price">$279</span></div>
+    <p class="product-description">Set of 3 framed botanical illustrations</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="glass-coffee-table" data-product="glass-coffee-table" data-category="furniture" data-color="black" data-price="649">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Glass Coffee Table"><img src="assets/glass-coffee-table.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Glass Coffee Table" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Furniture</p>
+    <div class="product-line"><h2>Glass Coffee Table</h2><span class="product-price">$649</span></div>
+    <p class="product-description">Tempered glass top with metal frame</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="marble-serving-tray" data-product="marble-serving-tray" data-category="accessories" data-color="white" data-price="89">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Marble Serving Tray"><img src="assets/marble-serving-tray.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Marble Serving Tray" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Décor & Accessories</p>
+    <div class="product-line"><h2>Marble Serving Tray</h2><span class="product-price">$89</span></div>
+    <p class="product-description">Elegant white marble with brass handles</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="sheer-voile-panels" data-product="sheer-voile-panels" data-category="curtains" data-color="gray" data-price="149">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Sheer Voile Panels"><img src="assets/sheer-voile-panels.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Sheer Voile Panels" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Window Treatments</p>
+    <div class="product-line"><h2>Sheer Voile Panels</h2><span class="product-price">$149</span></div>
+    <p class="product-description">Light-filtering panels for elegant ambiance</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="woven-pendant-light" data-product="woven-pendant-light" data-category="lighting" data-color="beige" data-price="189">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Woven Pendant Light"><img src="assets/woven-pendant-light.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Woven Pendant Light" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Lighting</p>
+    <div class="product-line"><h2>Woven Pendant Light</h2><span class="product-price">$189 <del>$249</del></span></div>
+    <p class="product-description">Natural rattan shade with LED bulb included</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article>
+<article class="product-card" id="round-wall-mirror" data-product="round-wall-mirror" data-category="accessories" data-color="black" data-price="329">
+    <div class="product-media">
+        <button class="media product-view" type="button" data-quick-view aria-label="Quick view Round Wall Mirror"><img src="assets/round-wall-mirror.jpg" alt="" loading="lazy" decoding="async"><span class="quick-label">Quick view <span aria-hidden="true">↗</span></span></button>
+        <button class="icon-button favorite" type="button" data-favorite aria-label="Save Round Wall Mirror" aria-pressed="false"><span class="icon icon-heart" aria-hidden="true"></span></button>
+    </div>
+    <p class="eyebrow product-category">Décor & Accessories</p>
+    <div class="product-line"><h2>Round Wall Mirror</h2><span class="product-price">$329</span></div>
+    <p class="product-description">Large decorative mirror with metal frame</p>
+    <button class="text-link add-to-bag" type="button" data-add>Add to bag <span aria-hidden="true">+</span></button>
+</article></div>
+    <div class="empty-state" id="empty-products" hidden><h2>No pieces match.</h2><p>Try another search or clear your filters.</p><button type="button" class="button" id="reset-filters">Clear filters</button></div>
+    <button class="button button-outline load-more" id="load-more" type="button" hidden>Show more pieces <span aria-hidden="true">↓</span></button>
+    <p class="visually-hidden" role="status" id="shop-status"></p>
+</section>
+<section class="section notes-band" id="buying-guide" aria-labelledby="buying-heading">
+    <div class="shell">
+        <div class="section-heading"><h2 id="buying-heading">Before you pick a piece.</h2></div>
+        <div class="cards three-up note-grid">
+            <article class="note-card"><h3>Check the fit</h3><p>Measure the space in inches and note doorways, stair turns, and elevator dimensions for larger pieces.</p></article>
+            <article class="note-card"><h3>Compare your shortlist</h3><p>Tap the heart on pieces you like. Use Saved to see them together and compare finishes and prices.</p><a class="text-link" href="#saved-filter">Go to the Saved filter <span aria-hidden="true">↑</span></a></article>
+            <article class="note-card"><h3>Confirm order details</h3><p>Add your pieces to the bag and include your ZIP code in an inquiry about availability and delivery options.</p><a class="text-link" href="products.html?view=bag#catalog">Review your bag <span aria-hidden="true">↗</span></a></article>
+        </div>
+    </div>
+</section>
+<dialog id="quick-view" class="dialog " aria-labelledby="quick-title">
+    <button type="button" class="icon-button dialog-close" data-close aria-label="Close dialog">×</button>
 
+    <div class="quick-layout">
+        <div class="media quick-image"></div>
+        <div class="quick-copy"><p class="eyebrow quick-category"></p><h2 id="quick-title">Product details</h2><p class="quick-price"></p><p class="quick-description"></p><p class="quick-color"></p><button class="button" type="button" id="quick-add">Add to bag <span aria-hidden="true">+</span></button><p class="form-status" id="quick-status" role="status"></p></div>
+    </div>
+</dialog>
+<dialog id="bag" class="dialog bag-dialog" aria-labelledby="bag-title">
+    <button type="button" class="icon-button dialog-close" data-close aria-label="Close dialog">×</button>
+
+    <div class="bag-content"><h2 id="bag-title">Your bag</h2><p id="bag-empty">Your bag is empty.</p><ul id="bag-items" class="bag-items"></ul>
+    <div id="bag-summary" hidden><p class="bag-subtotal"><strong>Subtotal</strong><strong id="bag-total"></strong></p><p class="small">Availability, shipping, and tax can be confirmed with the studio.</p><a href="contact.html?interest=order#inquiry" class="button">Prepare order inquiry <span aria-hidden="true">↗</span></a></div>
+    <button class="text-link bag-back" type="button" data-close>Continue browsing</button></div>
+</dialog>
+
+</main>
+<footer class="site-footer">
+    <div class="shell">
+        <div class="footer-signup">
+            <div>
+                <h2>Get design ideas in your inbox.</h2>
+                <p>Styling ideas for everyday rooms and updates from the Luxe collection.</p>
+            </div>
+            <form class="newsletter">
+                <label class="visually-hidden" for="newsletter-email">Email address</label>
+                <div class="newsletter-row">
+                    <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="Your email address" required>
+                    <button type="submit">Join the list <span aria-hidden="true">↗</span></button>
+                </div>
+                <p class="form-status" role="status"></p>
+            </form>
+        </div>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="index.html" aria-label="Luxe Home Décor home">LUXE<span>HOME DÉCOR</span></a>
+                <p>Furniture, lighting, and design guidance for the way you live.</p>
+            </div>
+            <nav aria-label="Shop categories">
+                <h2>Shop</h2>
+                <a href="products.html?category=furniture#catalog">Furniture</a>
+                <a href="products.html?category=lighting#catalog">Lighting</a>
+                <a href="products.html?category=wall-art#catalog">Wall art</a>
+                <a href="products.html?category=curtains#catalog">Window treatments</a>
+                <a href="products.html?category=accessories#catalog">Décor &amp; accessories</a>
+            </nav>
+            <nav aria-label="Design studio">
+                <h2>Design Studio</h2>
+                <a href="services.html">Design services</a>
+                <a href="gallery.html">Room inspiration</a>
+                <a href="about.html">Our story</a>
+                <a href="services.html#style-finder">Style Finder</a>
+                <a href="contact.html#consultation">Request a consultation</a>
+            </nav>
+            <nav aria-label="Customer support">
+                <h2>Customer Care</h2>
+                <a href="contact.html#inquiry">Product &amp; order inquiries</a>
+                <a href="contact.html#faq">Frequently asked questions</a>
+                <a href="assets/luxe-design-guide.pdf" download>Download the design guide <span aria-hidden="true">↓</span></a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>© Luxe Home Décor</span>
+            <span>United States · USD $</span>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+    </div>
+</footer>
+</body>
 </html>
